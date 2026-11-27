@@ -1,13 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Switch,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { ConfirmDialog } from "../../../core/components/ConfirmDialog";
@@ -24,65 +16,41 @@ import {
 } from "../hooks/useDochadzkaZiadosti";
 import { cs } from "../i18n/cs";
 import { formatDenKratce } from "../../../core/i18n/datum";
-import { colors, font, spacing } from "../../../core/theme";
+import { colors, spacing } from "../../../core/theme";
 import {
   AUTO_SCHVALENE_DRUHY,
-  CAST_DNA,
-  CAST_DNA_LABEL,
-  formatCasHHMM,
-  formatHodiny,
   hodinyDovolenky,
-  jeStatnySviatokCR,
-  jeVikend,
   lenPracovneDniDruhu,
   obsadeneDni,
   parseCasHHMM,
-  popisVybranychDni,
   povolenyRozsah,
-  PREDVOLENY_CAS_DO,
-  PREDVOLENY_CAS_OD,
-  SPATNY_ZAPIS_MAX_DNI,
-  ZIADOST_DOPREDU_MAX_DNI,
   ZIADOST_DRUH_LABEL,
-  ZIADOST_DRUHY,
   type CastDna,
   type DenCasu,
   type DenNahradnehoVolna,
   type NovaZiadostVstup,
   type ZiadostDruh,
 } from "../utils/dochadzkaZiadosti";
+import {
+  PREDVOLENE_CASY,
+  PREDVOLENE_NV,
+  parseHodiny,
+  type CasyDna,
+  type NvDna,
+} from "../utils/novaZiadost";
 import type { PravidlaVyberu } from "../utils/vyberDni";
 import type { DochadzkaStackParamList } from "./DochadzkaNavigator";
+import {
+  SekciaCasy,
+  SekciaDovolenka,
+  SekciaNahradneVolno,
+  SekciaSpatnaPritomnost,
+} from "./novaZiadost/Sekcie";
+import { VyberDruhu } from "./novaZiadost/VyberDruhu";
 
 type Props = NativeStackScreenProps<DochadzkaStackParamList, "DochadzkaNovaZiadost">;
 
-type CasyDna = { od: string; do: string };
-type NvDna = { celyDen: boolean; hodiny: string };
-
 const T = cs.zadosti.nova;
-const PREDVOLENE_CASY: CasyDna = {
-  od: formatCasHHMM(PREDVOLENY_CAS_OD),
-  do: formatCasHHMM(PREDVOLENY_CAS_DO),
-};
-const PREDVOLENE_NV: NvDna = { celyDen: true, hodiny: "" };
-
-function popisDruhu(d: ZiadostDruh): string {
-  if (d === "SluzobnaCesta" || d === "HomeOffice") {
-    return T.popisAuto(SPATNY_ZAPIS_MAX_DNI, ZIADOST_DOPREDU_MAX_DNI);
-  }
-  if (d === "SpatnaPritomnost") return T.popisZpetna(SPATNY_ZAPIS_MAX_DNI);
-  return T.popisNadrizeny;
-}
-
-function poznamkaDna(datum: string): string {
-  if (jeStatnySviatokCR(datum)) return T.svatek;
-  if (jeVikend(datum)) return T.vikend;
-  return "";
-}
-
-function parseHodiny(text: string): number {
-  return Number(text.trim().replace(",", "."));
-}
 
 export function NovaZiadostScreen({ navigation }: Props) {
   const dnes = usePragueToday();
@@ -229,205 +197,59 @@ export function NovaZiadostScreen({ navigation }: Props) {
     );
   };
 
-  const vyberDniPole = (
-    <Pole label={T.dny}>
-      <Pressable style={styles.picker} onPress={() => setKalendarOpen(true)}>
-        <Text style={[styles.pickerText, !vybrane.length && styles.pickerPlaceholder]}>
-          {vybrane.length ? popisVybranychDni(vybrane) : T.vyberteDny}
-        </Text>
-        <Text style={styles.link}>
-          {vybrane.length ? cs.kalendar.zmenitDny : cs.kalendar.vybratDny}
-        </Text>
-      </Pressable>
-    </Pole>
-  );
-
-  const casInputy = (c: CasyDna, onChange: (z: Partial<CasyDna>) => void) => (
-    <>
-      <TextInput
-        style={styles.casInput}
-        value={c.od}
-        onChangeText={(t) => onChange({ od: t })}
-        keyboardType="numbers-and-punctuation"
-        selectTextOnFocus
-      />
-      <Text style={ui.cardMeta}>–</Text>
-      <TextInput
-        style={styles.casInput}
-        value={c.do}
-        onChangeText={(t) => onChange({ do: t })}
-        keyboardType="numbers-and-punctuation"
-        selectTextOnFocus
-      />
-    </>
-  );
-
-  const denHlavicka = (d: string) => (
-    <View style={{ flex: 1 }}>
-      <Text style={styles.denText}>{formatDenKratce(d)}</Text>
-      {poznamkaDna(d) ? <Text style={ui.cardMeta}>{poznamkaDna(d)}</Text> : null}
-    </View>
-  );
-
-  const odobratTlacidlo = (d: string) => (
-    <Pressable
-      style={styles.odobrat}
-      onPress={() => odober(d)}
-      accessibilityLabel={T.odebratDen}
-      hitSlop={8}
-    >
-      <Text style={styles.odobratText}>✕</Text>
-    </Pressable>
-  );
+  const otvorKalendar = () => setKalendarOpen(true);
 
   let formular: React.ReactNode = null;
   if (druh === "SluzobnaCesta" || druh === "HomeOffice") {
     formular = (
-      <>
-        {vyberDniPole}
-        {druh === "SluzobnaCesta" ? (
-          <Pole label={T.poznamkaNepovinna}>
-            <TextInput
-              style={styles.input}
-              value={poznamka}
-              onChangeText={setPoznamka}
-              placeholderTextColor={colors.muted}
-            />
-          </Pole>
-        ) : null}
-        {vybrane.length ? (
-          <>
-            <View style={styles.rowBetween}>
-              <Text style={ui.cardTitle}>{T.casPoDnech}</Text>
-              {vybrane.length > 1 ? (
-                <View style={styles.inlineSwitch}>
-                  <Text style={ui.cardMeta}>{T.stejnyCas}</Text>
-                  <Switch
-                    value={spolocnyCas}
-                    onValueChange={zapniSpolocnyCas}
-                    trackColor={{ true: colors.primaryMuted, false: colors.border }}
-                  />
-                </View>
-              ) : null}
-            </View>
-            {spolocnyCas ? (
-              <View style={styles.denRow}>
-                <Text style={[styles.denText, { flex: 1 }]}>{T.vsechnyDny}</Text>
-                {casInputy(spolocne, (z) => setSpolocne((p) => ({ ...p, ...z })))}
-              </View>
-            ) : null}
-            {vybrane.map((d) => (
-              <View key={d} style={styles.denRow}>
-                {denHlavicka(d)}
-                {spolocnyCas ? null : casInputy(casDna(d), (z) => upravCas(d, z))}
-                {odobratTlacidlo(d)}
-              </View>
-            ))}
-          </>
-        ) : null}
-      </>
+      <SekciaCasy
+        druh={druh}
+        vybrane={vybrane}
+        onOtvorKalendar={otvorKalendar}
+        odober={odober}
+        poznamka={poznamka}
+        setPoznamka={setPoznamka}
+        spolocnyCas={spolocnyCas}
+        zapniSpolocnyCas={zapniSpolocnyCas}
+        spolocne={spolocne}
+        upravSpolocne={(z) => setSpolocne((p) => ({ ...p, ...z }))}
+        casDna={casDna}
+        upravCas={upravCas}
+      />
     );
   } else if (druh === "SpatnaPritomnost") {
     formular = (
-      <>
-        {vyberDniPole}
-        {vybrane.length ? (
-          <>
-            <View style={styles.rowBetween}>
-              <Text style={ui.cardTitle}>{T.prichodOdchod}</Text>
-            </View>
-            {vybrane.map((d) => (
-              <View key={d} style={styles.denRow}>
-                {denHlavicka(d)}
-                {casInputy(casDna(d), (z) => upravCas(d, z))}
-                {odobratTlacidlo(d)}
-              </View>
-            ))}
-          </>
-        ) : null}
-        <Pole label={T.duvod}>
-          <TextInput
-            style={[styles.input, styles.multiline]}
-            value={dovod}
-            onChangeText={setDovod}
-            placeholder={T.duvodPlaceholder}
-            placeholderTextColor={colors.muted}
-            multiline
-          />
-        </Pole>
-      </>
+      <SekciaSpatnaPritomnost
+        vybrane={vybrane}
+        onOtvorKalendar={otvorKalendar}
+        odober={odober}
+        casDna={casDna}
+        upravCas={upravCas}
+        dovod={dovod}
+        setDovod={setDovod}
+      />
     );
   } else if (druh === "Dovolenka") {
     formular = (
-      <>
-        {vyberDniPole}
-        {vybrane.map((d) => (
-          <View key={d} style={[styles.denRow, styles.denRowWrap]}>
-            <View style={styles.denRowTop}>
-              {denHlavicka(d)}
-              {odobratTlacidlo(d)}
-            </View>
-            <View style={styles.chips}>
-              {CAST_DNA.map((c) => (
-                <Pressable
-                  key={c}
-                  style={[styles.chip, castDna(d) === c && styles.chipOn]}
-                  onPress={() => setCastiDna((prev) => ({ ...prev, [d]: c }))}
-                >
-                  <Text style={[styles.chipText, castDna(d) === c && styles.chipTextOn]}>
-                    {CAST_DNA_LABEL[c]}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-        ))}
-        <Text style={ui.cardMeta}>
-          {vybrane.length
-            ? T.dovolenaSouhrn(vybrane.length, formatHodiny(hodinyDovolenkySpolu))
-            : null}
-          {vybrane.length ? " " : null}
-          {T.dovolenaPozn}
-        </Text>
-      </>
+      <SekciaDovolenka
+        vybrane={vybrane}
+        onOtvorKalendar={otvorKalendar}
+        odober={odober}
+        castDna={castDna}
+        nastavCastDna={(d, c) => setCastiDna((prev) => ({ ...prev, [d]: c }))}
+        hodinySpolu={hodinyDovolenkySpolu}
+      />
     );
   } else if (druh === "NahradneVolno") {
     formular = (
-      <>
-        {vyberDniPole}
-        {vybrane.map((d) => {
-          const v = nvDna(d);
-          return (
-            <View key={d} style={[styles.denRow, styles.denRowWrap]}>
-              <View style={styles.denRowTop}>
-                {denHlavicka(d)}
-                {odobratTlacidlo(d)}
-              </View>
-              <View style={styles.rowBetweenTight}>
-                <Text style={ui.cardMeta}>{T.celyDen(formatHodiny(fond))}</Text>
-                <Switch
-                  value={v.celyDen}
-                  onValueChange={(c) => upravNv(d, { celyDen: c })}
-                  trackColor={{ true: colors.primaryMuted, false: colors.border }}
-                />
-              </View>
-              {!v.celyDen ? (
-                <View style={styles.rowBetweenTight}>
-                  <Text style={ui.cardMeta}>{T.pocetHodin}</Text>
-                  <TextInput
-                    style={styles.casInput}
-                    value={v.hodiny}
-                    onChangeText={(t) => upravNv(d, { hodiny: t })}
-                    keyboardType="decimal-pad"
-                    placeholder={T.hodinyPlaceholder}
-                    placeholderTextColor={colors.muted}
-                  />
-                </View>
-              ) : null}
-            </View>
-          );
-        })}
-      </>
+      <SekciaNahradneVolno
+        vybrane={vybrane}
+        onOtvorKalendar={otvorKalendar}
+        odober={odober}
+        nvDna={nvDna}
+        upravNv={upravNv}
+        fond={fond}
+      />
     );
   }
 
@@ -456,12 +278,7 @@ export function NovaZiadostScreen({ navigation }: Props) {
         ) : null}
 
         {!druh ? (
-          ZIADOST_DRUHY.map((d) => (
-            <Pressable key={d} style={ui.card} onPress={() => vyberDruh(d)}>
-              <Text style={ui.cardTitle}>{ZIADOST_DRUH_LABEL[d]}</Text>
-              <Text style={ui.cardMeta}>{popisDruhu(d)}</Text>
-            </Pressable>
-          ))
+          <VyberDruhu onVyber={vyberDruh} />
         ) : (
           <>
             {formular}
@@ -521,94 +338,3 @@ export function NovaZiadostScreen({ navigation }: Props) {
     </SafeAreaView>
   );
 }
-
-function Pole({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <View style={{ gap: 4 }}>
-      <Text style={ui.cardMeta}>{label}</Text>
-      {children}
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  picker: {
-    minHeight: 48,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.card,
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    gap: spacing.sm,
-    paddingHorizontal: spacing.md,
-  },
-  pickerText: { flex: 1, fontSize: font.md, fontWeight: "700", color: colors.text },
-  pickerPlaceholder: { color: colors.muted, fontWeight: "600" },
-  input: {
-    minHeight: 48,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.card,
-    paddingHorizontal: spacing.md,
-    fontSize: font.md,
-    color: colors.text,
-  },
-  multiline: { minHeight: 80, textAlignVertical: "top", paddingTop: spacing.sm },
-  rowBetween: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginTop: spacing.sm,
-    gap: spacing.sm,
-  },
-  rowBetweenTight: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: spacing.sm,
-  },
-  inlineSwitch: { flexDirection: "row", alignItems: "center", gap: spacing.xs, flexShrink: 1 },
-  link: { fontSize: font.sm, fontWeight: "700", color: colors.primary },
-  denRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing.xs,
-    backgroundColor: colors.card,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xs,
-  },
-  denRowWrap: { flexDirection: "column", alignItems: "stretch", gap: spacing.xs },
-  denRowTop: { flexDirection: "row", alignItems: "center", gap: spacing.xs },
-  denText: { fontSize: font.md, fontWeight: "700", color: colors.text },
-  casInput: {
-    width: 64,
-    minHeight: 40,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
-    textAlign: "center",
-    fontSize: font.md,
-    color: colors.text,
-    paddingVertical: 4,
-  },
-  odobrat: { paddingHorizontal: spacing.xs, paddingVertical: 4 },
-  odobratText: { fontSize: font.md, fontWeight: "800", color: colors.muted },
-  chips: { flexDirection: "row", gap: spacing.xs, flexWrap: "wrap" },
-  chip: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-    borderRadius: 20,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    backgroundColor: colors.primarySoft,
-  },
-  chipOn: { backgroundColor: colors.primary },
-  chipText: { fontSize: font.sm, fontWeight: "700", color: colors.primary },
-  chipTextOn: { color: colors.primaryText },
-});
