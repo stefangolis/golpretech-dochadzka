@@ -6,6 +6,7 @@ import {
 } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useAuth } from "../auth/AuthContext";
+import { CrmPristupGate, type CrmStackParamList } from "../screens/crm/CrmNavigator";
 import {
   DochadzkaPristupGate,
   type DochadzkaStackParamList,
@@ -24,6 +25,7 @@ export type RootStackParamList = {
   Home: undefined;
   Vozidla: undefined;
   Dochadzka: NavigatorScreenParams<DochadzkaStackParamList> | undefined;
+  Crm: NavigatorScreenParams<CrmStackParamList> | undefined;
 };
 
 const AuthStack = createNativeStackNavigator<Pick<RootStackParamList, "Login">>();
@@ -54,6 +56,7 @@ export function RootNavigator() {
             <AppStack.Screen name="Home" component={HomeScreen} />
             <AppStack.Screen name="Vozidla" component={VozidlaNavigator} />
             <AppStack.Screen name="Dochadzka" component={DochadzkaPristupGate} />
+            <AppStack.Screen name="Crm" component={CrmPristupGate} />
           </AppStack.Navigator>
         ) : (
           <AuthStack.Navigator

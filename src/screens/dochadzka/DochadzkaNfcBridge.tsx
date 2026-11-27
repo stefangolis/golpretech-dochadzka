@@ -86,11 +86,11 @@ export function DochadzkaNfcBridge() {
     const start = Date.now();
     while (Date.now() - start < 8_000) {
       const q = opravneniaRef.current;
-      if (q.data) return q.data.vSezname === true;
+      if (q.data) return q.data.maDochadzku === true;
       if (!q.isPending && !q.isFetching) return false;
       await new Promise((r) => setTimeout(r, 80));
     }
-    return opravneniaRef.current.data?.vSezname === true;
+    return opravneniaRef.current.data?.maDochadzku === true;
   }, []);
 
   const spracujTag = useCallback(
@@ -104,7 +104,7 @@ export function DochadzkaNfcBridge() {
       vibrujNfc();
       const cached = opravneniaRef.current.data;
       if (cached) {
-        if (!cached.vSezname) {
+        if (!cached.maDochadzku) {
           setBezPristupu(true);
           return;
         }
@@ -132,7 +132,7 @@ export function DochadzkaNfcBridge() {
         return;
       }
       const cached = opravneniaRef.current.data;
-      const maPristup = cached ? cached.vSezname === true : await pockajNaPristup();
+      const maPristup = cached ? cached.maDochadzku === true : await pockajNaPristup();
       if (!maPristup) {
         setBezPristupu(true);
         return;

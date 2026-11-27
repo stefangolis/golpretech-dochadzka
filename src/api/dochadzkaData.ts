@@ -7,8 +7,10 @@ import {
 import {
   parseAnoNie,
   parseCisloAleboNull,
+  parseCrmRola,
   parseDatumKey,
   parseDennyFond,
+  parseDochadzkaPovolena,
   vyhodnotOpravnenia,
   type MojeOpravnenia,
   type OpravnenieZaznam,
@@ -37,7 +39,7 @@ export const DOCHADZKA_CACHE_TTL_MS = 60 * 60_000;
 const ZAPIS_TIMEOUT_MS = 20_000;
 
 const NFC_TAGY_CACHE_KEY = "@dochadzka/nfc-tagy/v1";
-const OPRAVNENIA_CACHE_KEY = "@dochadzka/opravnenia/v3";
+const OPRAVNENIA_CACHE_KEY = "@dochadzka/opravnenia/v4";
 
 /**
  * Moje udalosti v rozsahu [odIso, doIso): server-side filter podľa emailu a Cas.
@@ -164,6 +166,10 @@ async function loadOpravnenia(accessToken: string): Promise<OpravnenieZaznam[]> 
       cols.dovolenkaZostatokHod,
       cols.prescasZostatokHod,
       cols.stavKDatumu,
+      cols.dochadzka,
+      cols.crm,
+      cols.crmRola,
+      cols.moneyMeno,
     ].filter((c): c is string => !!c),
   });
   const raw = (fields: Record<string, unknown>, col: string | null) =>
@@ -178,24 +184,35 @@ async function loadOpravnenia(accessToken: string): Promise<OpravnenieZaznam[]> 
       dovolenkaZostatokHod: parseCisloAleboNull(raw(r.fields, cols.dovolenkaZostatokHod)),
       prescasZostatokHod: parseCisloAleboNull(raw(r.fields, cols.prescasZostatokHod)),
       stavKDatumu: parseDatumKey(raw(r.fields, cols.stavKDatumu)),
+      dochadzka: parseDochadzkaPovolena(raw(r.fields, cols.dochadzka)),
+      crm: parseAnoNie(fieldString(r.fields, cols.crm)),
+      crmRola: parseCrmRola(fieldString(r.fields, cols.crmRola)),
+      moneyMeno: fieldString(r.fields, cols.moneyMeno),
     }))
     .filter((z) => !!z.email);
 }
 
-/**
- * Moje oprávnenia z DochadzkaOpravnenia (cache 60 min, offline posledná známa hodnota).
- * Prázdne ZapisBezNalepky / JeHR = Nie, prázdny DennyFondHod = 8.
- */
-export async function nacitajMojeOpravnenia(
+/** Celý zoznam DochadzkaOpravnenia (cache 60 min, offline posledná známa hodnota). */
+export async function nacitajOpravneniaZaznamy(
   accessToken: string,
-  employeeEmail: string,
-): Promise<MojeOpravnenia> {
+): Promise<OpravnenieZaznam[]> {
   const { value } = await cachedValue(
     OPRAVNENIA_CACHE_KEY,
     DOCHADZKA_CACHE_TTL_MS,
     () => loadOpravnenia(accessToken),
   );
-  return vyhodnotOpravnenia(value, employeeEmail);
+  return value;
+}
+
+/**
+ * Moje oprávnenia z DochadzkaOpravnenia.
+ * Prázdne ZapisBezNalepky / JeHR / CRM = Nie, prázdna Dochadzka = Áno, prázdny DennyFondHod = 8.
+ */
+export async function nacitajMojeOpravnenia(
+  accessToken: string,
+  employeeEmail: string,
+): Promise<MojeOpravnenia> {
+  return vyhodnotOpravnenia(await nacitajOpravneniaZaznamy(accessToken), employeeEmail);
 }
 
 export async function maZapisBezNalepky(

@@ -56,7 +56,7 @@ const LIST_SOURCES: Array<{
 
 let cachedListIds: DochadzkaListIds | null = null;
 
-async function fetchSiteLists(
+export async function fetchSiteLists(
   accessToken: string,
 ): Promise<Array<{ id: string; displayName: string; name: string }>> {
   let url = `https://graph.microsoft.com/v1.0/sites/${env.sharePointSiteId}/lists?$select=id,displayName,name`;
@@ -349,6 +349,10 @@ export type OpravnenieColumnMap = {
   dovolenkaZostatokHod: string | null;
   prescasZostatokHod: string | null;
   stavKDatumu: string | null;
+  dochadzka: string | null;
+  crm: string | null;
+  crmRola: string | null;
+  moneyMeno: string | null;
 };
 
 let cachedOpravnenieCols: OpravnenieColumnMap | null = null;
@@ -385,6 +389,10 @@ export async function getOpravnenieColumnMap(
     dovolenkaZostatokHod: resolveListColumnExact(columns, ["DovolenkaZostatokHod"]),
     prescasZostatokHod: resolveListColumnExact(columns, ["PrescasZostatokHod"]),
     stavKDatumu: resolveListColumnExact(columns, ["StavKDatumu"]),
+    dochadzka: resolveListColumnExact(columns, ["Dochadzka", "Docházka", "Dochádzka"]),
+    crm: resolveListColumnExact(columns, ["CRM"]),
+    crmRola: resolveListColumnExact(columns, ["CrmRola", "CRM rola"]),
+    moneyMeno: resolveListColumnExact(columns, ["MoneyMeno", "Money meno"]),
   };
   return cachedOpravnenieCols;
 }

@@ -15,6 +15,11 @@ type Extra = {
   sharePointListDochadzkaNfcTagyId?: string;
   sharePointListDochadzkaOpravneniaId?: string;
   sharePointListDochadzkaZiadostiId?: string;
+  sharePointListCrmFirmyId?: string;
+  sharePointListCrmPonukyId?: string;
+  sharePointListCrmObjednavkyId?: string;
+  sharePointListCrmObjednavkyPolozkyId?: string;
+  sharePointListCrmFakturyId?: string;
 };
 
 function extra(): Extra {
@@ -60,6 +65,21 @@ export const env = {
   },
   get sharePointListDochadzkaZiadostiId() {
     return extra().sharePointListDochadzkaZiadostiId?.trim() ?? "";
+  },
+  get sharePointListCrmFirmyId() {
+    return extra().sharePointListCrmFirmyId?.trim() ?? "";
+  },
+  get sharePointListCrmPonukyId() {
+    return extra().sharePointListCrmPonukyId?.trim() ?? "";
+  },
+  get sharePointListCrmObjednavkyId() {
+    return extra().sharePointListCrmObjednavkyId?.trim() ?? "";
+  },
+  get sharePointListCrmObjednavkyPolozkyId() {
+    return extra().sharePointListCrmObjednavkyPolozkyId?.trim() ?? "";
+  },
+  get sharePointListCrmFakturyId() {
+    return extra().sharePointListCrmFakturyId?.trim() ?? "";
   },
 };
 

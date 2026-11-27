@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  crmObchodnici,
   maPristupKDochadzce,
   parseAnoNie,
   parseCisloAleboNull,
+  parseCrmRola,
   parseDatumKey,
   parseDennyFond,
+  parseDochadzkaPovolena,
   vyhodnotOpravnenia,
   type OpravnenieZaznam,
 } from "../dochadzkaOpravnenia";
@@ -19,6 +22,10 @@ function z(over: Partial<OpravnenieZaznam>): OpravnenieZaznam {
     dovolenkaZostatokHod: null,
     prescasZostatokHod: null,
     stavKDatumu: null,
+    dochadzka: true,
+    crm: false,
+    crmRola: "Obchodnik",
+    moneyMeno: "",
     ...over,
   };
 }
@@ -72,9 +79,72 @@ describe("DochadzkaOpravnenia", () => {
       stavKDatumu: null,
       jeSchvalovatel: false,
       vSezname: false,
+      maDochadzku: false,
+      crm: false,
+      crmRola: "Obchodnik",
     });
     expect(jan.vSezname).toBe(true);
     expect(sef.vSezname).toBe(true);
+  });
+
+  it("Dochadzka: prázdne alebo chýbajúci stĺpec = Áno, len výslovné Nie = Nie", () => {
+    expect(parseDochadzkaPovolena(undefined)).toBe(true);
+    expect(parseDochadzkaPovolena(null)).toBe(true);
+    expect(parseDochadzkaPovolena("")).toBe(true);
+    expect(parseDochadzkaPovolena("Ano")).toBe(true);
+    expect(parseDochadzkaPovolena("Áno")).toBe(true);
+    expect(parseDochadzkaPovolena(true)).toBe(true);
+    expect(parseDochadzkaPovolena("Nie")).toBe(false);
+    expect(parseDochadzkaPovolena(" ne ")).toBe(false);
+    expect(parseDochadzkaPovolena("No")).toBe(false);
+    expect(parseDochadzkaPovolena(false)).toBe(false);
+  });
+
+  it("CrmRola: prázdne alebo neznáme = Obchodnik", () => {
+    expect(parseCrmRola(undefined)).toBe("Obchodnik");
+    expect(parseCrmRola("")).toBe("Obchodnik");
+    expect(parseCrmRola("Obchodnik")).toBe("Obchodnik");
+    expect(parseCrmRola("Riaditel")).toBe("Riaditel");
+    expect(parseCrmRola(" riaditeľ ")).toBe("Riaditel");
+    expect(parseCrmRola("Ředitel")).toBe("Riaditel");
+    expect(parseCrmRola("iné")).toBe("Obchodnik");
+  });
+
+  it("Dochádzka Nie: v zozname, ale bez modulu Docházka; CRM len pri CRM = Áno", () => {
+    const zaznamy = [
+      z({ email: "obchod@firma.cz", dochadzka: false, crm: true }),
+      z({ email: "riaditel@firma.cz", crm: true, crmRola: "Riaditel" }),
+      z({ email: "dielna@firma.cz" }),
+    ];
+    const obchod = vyhodnotOpravnenia(zaznamy, "obchod@firma.cz");
+    expect(obchod).toMatchObject({ vSezname: true, maDochadzku: false, crm: true, crmRola: "Obchodnik" });
+    expect(maPristupKDochadzce(zaznamy, "obchod@firma.cz")).toBe(false);
+
+    expect(vyhodnotOpravnenia(zaznamy, "riaditel@firma.cz")).toMatchObject({
+      maDochadzku: true,
+      crm: true,
+      crmRola: "Riaditel",
+    });
+    expect(vyhodnotOpravnenia(zaznamy, "dielna@firma.cz")).toMatchObject({
+      maDochadzku: true,
+      crm: false,
+    });
+  });
+
+  it("crmObchodnici: MoneyMeno alebo CRM obchodník, bez duplicít, podľa mena", () => {
+    const r = crmObchodnici([
+      z({ email: "Zuzana@firma.cz", crm: true, moneyMeno: "Zelená Zuzana" }),
+      z({ email: "adam@firma.cz", moneyMeno: "Adámek Adam" }),
+      z({ email: "novy@firma.cz", crm: true }),
+      z({ email: "riaditel@firma.cz", crm: true, crmRola: "Riaditel" }),
+      z({ email: "dielna@firma.cz" }),
+      z({ email: "zuzana@firma.cz", crm: true, moneyMeno: "Duplicita" }),
+    ]);
+    expect(r).toEqual([
+      { email: "adam@firma.cz", meno: "Adámek Adam" },
+      { email: "novy@firma.cz", meno: "novy@firma.cz" },
+      { email: "zuzana@firma.cz", meno: "Zelená Zuzana" },
+    ]);
   });
 
   it("zostatky a StavKDatumu sa prenášajú", () => {

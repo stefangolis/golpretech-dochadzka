@@ -14,7 +14,16 @@ export type OpravnenieZaznam = {
   prescasZostatokHod: number | null;
   /** YYYY-MM-DD; null = nevyplnené */
   stavKDatumu: string | null;
+  /** Stĺpec Dochadzka: prázdne = Áno, len výslovné Nie vypne modul. */
+  dochadzka: boolean;
+  /** Stĺpec CRM: prázdne = Nie. */
+  crm: boolean;
+  crmRola: CrmRola;
+  /** Meno obchodníka v Money (Employee.PrijmeniJmeno); prázdne = "" */
+  moneyMeno: string;
 };
+
+export type CrmRola = "Obchodnik" | "Riaditel";
 
 export type MojeOpravnenia = {
   zapisBezNalepky: boolean;
@@ -24,11 +33,16 @@ export type MojeOpravnenia = {
   dennyFondHod: number;
   /** HR alebo niekomu nadriadený (aj sám sebe) — vidí „Na schválenie“ */
   jeSchvalovatel: boolean;
-  /** Má vlastný riadok v DochadzkaOpravnenia (modul Docházka). */
+  /** Má vlastný riadok v DochadzkaOpravnenia. */
   vSezname: boolean;
+  /** Modul Docházka: v zozname a Dochadzka nie je Nie. */
+  maDochadzku: boolean;
   dovolenkaZostatokHod: number | null;
   prescasZostatokHod: number | null;
   stavKDatumu: string | null;
+  /** Modul CRM: v zozname a CRM = Áno. */
+  crm: boolean;
+  crmRola: CrmRola;
 };
 
 function fold(s: string): string {
@@ -45,6 +59,20 @@ export function parseAnoNie(v: unknown): boolean {
   if (v === 1) return true;
   if (typeof v !== "string") return false;
   return ["ano", "yes", "true", "1"].includes(fold(v));
+}
+
+/** Stĺpec Dochadzka: prázdne alebo chýbajúci stĺpec = Áno (spätná kompatibilita), len Nie/Ne/No/false = Nie. */
+export function parseDochadzkaPovolena(v: unknown): boolean {
+  if (typeof v === "boolean") return v;
+  if (v === 0) return false;
+  if (typeof v !== "string") return true;
+  return !["nie", "ne", "no", "false", "0"].includes(fold(v));
+}
+
+/** CrmRola: Riaditel/Ředitel = Riaditel, prázdne alebo iné = Obchodnik. */
+export function parseCrmRola(v: unknown): CrmRola {
+  if (typeof v !== "string") return "Obchodnik";
+  return ["riaditel", "reditel"].includes(fold(v)) ? "Riaditel" : "Obchodnik";
 }
 
 /** Číslo zo SharePointu ("7,5" aj 7.5); prázdne alebo neplatné = null. Záporné je povolené. */
@@ -79,7 +107,7 @@ function normEmail(s: string): string {
 
 /**
  * Prístup k modulu Docházka: riadok v DochadzkaOpravnenia s rovnakým e-mailom
- * (bez ohľadu na veľkosť písmen). Chýbajúci zoznam / e-mail = bez prístupu.
+ * (bez ohľadu na veľkosť písmen) a Dochadzka nie je Nie. Chýbajúci zoznam / e-mail = bez prístupu.
  */
 export function maPristupKDochadzce(
   zaznamy: readonly OpravnenieZaznam[] | null | undefined,
@@ -87,7 +115,28 @@ export function maPristupKDochadzce(
 ): boolean {
   if (!zaznamy || !email?.trim()) return false;
   const ja = normEmail(email);
-  return zaznamy.some((z) => normEmail(z.email) === ja);
+  return zaznamy.some((z) => normEmail(z.email) === ja && z.dochadzka);
+}
+
+export type CrmObchodnik = {
+  email: string;
+  /** MoneyMeno, inak e-mail */
+  meno: string;
+};
+
+/**
+ * Obchodníci pre filter riaditeľa: kto má MoneyMeno (sync mu priraďuje firmy)
+ * alebo CRM = Áno s rolou Obchodnik. Zoradení podľa mena.
+ */
+export function crmObchodnici(zaznamy: readonly OpravnenieZaznam[]): CrmObchodnik[] {
+  const out = new Map<string, CrmObchodnik>();
+  for (const z of zaznamy) {
+    const email = normEmail(z.email);
+    const jeObchodnik = !!z.moneyMeno.trim() || (z.crm && z.crmRola === "Obchodnik");
+    if (!email || !jeObchodnik || out.has(email)) continue;
+    out.set(email, { email, meno: z.moneyMeno.trim() || email });
+  }
+  return [...out.values()].sort((a, b) => a.meno.localeCompare(b.meno, "cs"));
 }
 
 export function vyhodnotOpravnenia(
@@ -106,8 +155,11 @@ export function vyhodnotOpravnenia(
     dennyFondHod: moj ? moj.dennyFondHod : DEFAULT_DENNY_FOND_HOD,
     jeSchvalovatel: jeHR || jeNadriadeny,
     vSezname: !!moj,
+    maDochadzku: !!moj && moj.dochadzka,
     dovolenkaZostatokHod: moj?.dovolenkaZostatokHod ?? null,
     prescasZostatokHod: moj?.prescasZostatokHod ?? null,
     stavKDatumu: moj?.stavKDatumu ?? null,
+    crm: !!moj && moj.crm,
+    crmRola: moj?.crmRola ?? "Obchodnik",
   };
 }

@@ -42,3 +42,5 @@ yarn-error.*
 /android
 
 _to_delete/
+
+Claude outputs/

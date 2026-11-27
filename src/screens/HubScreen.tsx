@@ -34,7 +34,8 @@ export function HubScreen() {
   const dochadzka = useDochadzkaDnes();
   const opravnenia = useMojeOpravnenia();
   const naSchvalenie = useNaSchvalenie();
-  const maPristupKDochadzce = opravnenia.data?.vSezname === true;
+  const maPristupKDochadzce = opravnenia.data?.maDochadzku === true;
+  const maPristupKCrm = opravnenia.data?.crm === true;
 
   const today = todayDateOnly();
 
@@ -121,6 +122,16 @@ export function HubScreen() {
             {naSchvalenie.pocet > 0 ? (
               <Text style={styles.tileStatus}>{cs.dochazka.dnes.keSchvaleni(naSchvalenie.pocet)}</Text>
             ) : null}
+          </Pressable>
+        ) : null}
+
+        {maPristupKCrm ? (
+          <Pressable
+            style={styles.tile}
+            onPress={() => navigation.navigate("Crm")}
+          >
+            <Text style={styles.tileTitle}>{cs.moduly.crm}</Text>
+            <Text style={styles.tileStatus}>{T.crmPopis}</Text>
           </Pressable>
         ) : null}
       </ScrollView>

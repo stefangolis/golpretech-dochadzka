@@ -1,1 +1,1 @@
-@AGENTS.md
+Pozri AGENTS.md

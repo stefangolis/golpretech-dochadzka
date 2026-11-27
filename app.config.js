@@ -36,7 +36,7 @@ function withDochadzkaNfcIntentFilter(config) {
 module.exports = {
   name: "Golpretech Docházka",
   slug: "golpretech-dochadzka",
-  version: "1.3.0",
+  version: "1.4.0",
   orientation: "portrait",
   icon: "./assets/icon.png",
   userInterfaceStyle: "light",
@@ -120,6 +120,11 @@ module.exports = {
     sharePointListDochadzkaNfcTagyId: env("SHAREPOINT_LIST_DOCHADZKA_NFC_TAGY_ID"),
     sharePointListDochadzkaOpravneniaId: env("SHAREPOINT_LIST_DOCHADZKA_OPRAVNENIA_ID"),
     sharePointListDochadzkaZiadostiId: env("SHAREPOINT_LIST_DOCHADZKA_ZIADOSTI_ID"),
+    sharePointListCrmFirmyId: env("SHAREPOINT_LIST_CRM_FIRMY_ID"),
+    sharePointListCrmPonukyId: env("SHAREPOINT_LIST_CRM_PONUKY_ID"),
+    sharePointListCrmObjednavkyId: env("SHAREPOINT_LIST_CRM_OBJEDNAVKY_ID"),
+    sharePointListCrmObjednavkyPolozkyId: env("SHAREPOINT_LIST_CRM_OBJEDNAVKY_POLOZKY_ID"),
+    sharePointListCrmFakturyId: env("SHAREPOINT_LIST_CRM_FAKTURY_ID"),
     eas: {
       projectId: "bcabec9d-2a1f-43e9-828d-a0d57b3be143",
     },

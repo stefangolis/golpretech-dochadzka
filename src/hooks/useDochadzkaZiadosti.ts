@@ -87,9 +87,9 @@ export function useNaSchvalenie() {
   const { getValidAccessToken, user } = useAuth();
   const email = user?.email ?? "";
   const opravnenia = useMojeOpravnenia();
-  const vSezname = opravnenia.data?.vSezname === true;
-  const jeSchvalovatel = vSezname && !!opravnenia.data?.jeSchvalovatel;
-  const jeHR = vSezname && !!opravnenia.data?.jeHR;
+  const maDochadzku = opravnenia.data?.maDochadzku === true;
+  const jeSchvalovatel = maDochadzku && !!opravnenia.data?.jeSchvalovatel;
+  const jeHR = maDochadzku && !!opravnenia.data?.jeHR;
   const query = useQuery({
     queryKey: [...ZIADOSTI_KEY, "naSchvalenie", email, jeHR],
     enabled: !!email && jeSchvalovatel,

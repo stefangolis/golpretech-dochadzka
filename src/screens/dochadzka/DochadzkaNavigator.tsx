@@ -45,17 +45,17 @@ export function DochadzkaNavigator() {
   );
 }
 
-/** Neotvorí modul, kým nie je známe, že e-mail je v DochadzkaOpravnenia. */
+/** Neotvorí modul, kým nie je známe, že e-mail je v DochadzkaOpravnenia a Dochadzka nie je Nie. */
 export function DochadzkaPristupGate() {
   const opravnenia = useMojeOpravnenia();
-  const vSezname = opravnenia.data?.vSezname === true;
+  const maDochadzku = opravnenia.data?.maDochadzku === true;
   const caka = !opravnenia.data && (opravnenia.isPending || opravnenia.isFetching);
   const [dialog, setDialog] = useState(false);
 
   useEffect(() => {
     if (caka) return;
-    if (!vSezname) setDialog(true);
-  }, [caka, vSezname]);
+    if (!maDochadzku) setDialog(true);
+  }, [caka, maDochadzku]);
 
   const spatDoHubu = () => {
     setDialog(false);
@@ -69,7 +69,7 @@ export function DochadzkaPristupGate() {
       </View>
     );
   }
-  if (!vSezname) {
+  if (!maDochadzku) {
     return (
       <View style={styles.boot}>
         <ConfirmDialog
