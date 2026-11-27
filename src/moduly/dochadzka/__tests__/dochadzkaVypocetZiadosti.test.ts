@@ -4,10 +4,10 @@ import {
   vypocitajMesiac,
   type UdalostPreVypocet,
   type ZiadostPreVypocet,
-} from "../dochadzkaVypocet";
-import { rozpisNovuZiadost, type RozpisKontext } from "../dochadzkaZiadosti";
-import { den, DNES, iso, MESIAC, pouziFixnyCas, ROK } from "../../core/__tests__/fixnyCas";
-import { pragueLocalToUtcMs, pragueMinutyDna } from "../../core/utils/pragueCas";
+} from "../utils/dochadzkaVypocet";
+import { rozpisNovuZiadost, type RozpisKontext } from "../utils/dochadzkaZiadosti";
+import { den, DNES, iso, MESIAC, pouziFixnyCas, ROK } from "../../../core/__tests__/fixnyCas";
+import { pragueLocalToUtcMs, pragueMinutyDna } from "../../../core/utils/pragueCas";
 
 pouziFixnyCas();
 

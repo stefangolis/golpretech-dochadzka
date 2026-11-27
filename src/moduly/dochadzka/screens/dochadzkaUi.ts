@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useFocusEffect } from "@react-navigation/native";
-import { formatDenKratce, formatMesicRok } from "../../core/i18n/datum";
-import { nfcTagZachyteny, zaregistrujNfcPopredie } from "../../utils/nfc";
+import { formatDenKratce, formatMesicRok } from "../../../core/i18n/datum";
+import { nfcTagZachyteny, zaregistrujNfcPopredie } from "../utils/nfc";
 
 /** "St 1. 10." z YYYY-MM-DD */
 export function formatDenKratko(dateKey: string): string {

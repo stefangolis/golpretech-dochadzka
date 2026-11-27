@@ -9,25 +9,25 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { ConfirmDialog } from "../../core/components/ConfirmDialog";
-import { usePragueToday } from "../../core/hooks/usePragueToday";
-import { pragueDayStartUtcMs, pridajDni } from "../../core/utils/pragueCas";
-import { ui } from "../../core/components/ui";
+import { ConfirmDialog } from "../../../core/components/ConfirmDialog";
+import { usePragueToday } from "../../../core/hooks/usePragueToday";
+import { pragueDayStartUtcMs, pridajDni } from "../../../core/utils/pragueCas";
+import { ui } from "../../../core/components/ui";
 import {
   useMojeZiadosti,
   useNaSchvalenie,
   useZrusitZiadost,
   ZIADOSTI_ZOZNAM_DNI,
-} from "../../hooks/useDochadzkaZiadosti";
-import { cs } from "../../core/i18n/cs";
-import { colors, spacing } from "../../core/theme";
+} from "../hooks/useDochadzkaZiadosti";
+import { cs } from "../i18n/cs";
+import { colors, spacing } from "../../../core/theme";
 import {
   mozeZrusitSkupinu,
   popisDnaZiadosti,
   rozdelPreZrusenie,
   zoskupZiadosti,
   type ZiadostSkupina,
-} from "../../utils/dochadzkaZiadosti";
+} from "../utils/dochadzkaZiadosti";
 import type { DochadzkaStackParamList } from "./DochadzkaNavigator";
 import { SkupinaPopis } from "./ziadostiUi";
 

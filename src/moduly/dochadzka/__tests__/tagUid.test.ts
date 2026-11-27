@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeTagUid } from "../tagUid";
+import { normalizeTagUid } from "../utils/tagUid";
 
 describe("normalizeTagUid", () => {
   it("veľké písmená, bez dvojbodiek, pomlčiek a medzier", () => {

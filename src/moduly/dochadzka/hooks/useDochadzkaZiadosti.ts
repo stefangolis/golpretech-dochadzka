@@ -10,12 +10,12 @@ import {
   zamietnutZiadost,
   zrusitZiadost,
 } from "../api/dochadzkaZiadostiData";
-import { useAuth } from "../core/auth/AuthContext";
-import { cs } from "../core/i18n/cs";
-import { nacitajMojeOpravnenia } from "../core/opravnenia/opravneniaData";
-import { useMojeOpravnenia } from "../core/opravnenia/useMojeOpravnenia";
-import { pragueDayStartUtcMs, pridajDni } from "../core/utils/pragueCas";
-import { usePragueToday } from "../core/hooks/usePragueToday";
+import { useAuth } from "../../../core/auth/AuthContext";
+import { cs } from "../i18n/cs";
+import { nacitajMojeOpravnenia } from "../../../core/opravnenia/opravneniaData";
+import { useMojeOpravnenia } from "../../../core/opravnenia/useMojeOpravnenia";
+import { pragueDayStartUtcMs, pridajDni } from "../../../core/utils/pragueCas";
+import { usePragueToday } from "../../../core/hooks/usePragueToday";
 import {
   novaSkupinaId,
   rozpisNovuZiadost,

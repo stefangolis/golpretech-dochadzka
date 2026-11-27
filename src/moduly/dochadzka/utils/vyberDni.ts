@@ -1,7 +1,7 @@
 /**
  * Kalendár s výberom viacerých ľubovoľných dní — čistý modul (dátumy YYYY-MM-DD).
  */
-import { cs } from "../core/i18n/cs";
+import { cs } from "../i18n/cs";
 import { dniVRozsahu, jePracovnyDen, jeStatnySviatokCR, jeVikend } from "./dochadzkaZiadosti";
 
 export type PravidlaVyberu = {

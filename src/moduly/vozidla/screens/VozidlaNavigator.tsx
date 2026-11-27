@@ -1,6 +1,6 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import type { Rezervacia } from "../../api/rezervacieFields";
+import type { Rezervacia } from "../api/rezervacieFields";
 import { NovaRezervaciaScreen } from "./NovaRezervaciaScreen";
 import { OdovzdanieScreen } from "./OdovzdanieScreen";
 import { PrevzatieScreen } from "./PrevzatieScreen";

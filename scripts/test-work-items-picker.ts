@@ -3,7 +3,7 @@ import {
   buildPickerWorkItems,
   zakazkyLookupMap,
 } from "../src/core/zakazky/workItemsPicker";
-import { formatTimeEntryWorkLine } from "../src/utils/zaznamZakazka";
+import { formatTimeEntryWorkLine } from "../src/moduly/odvod/utils/zaznamZakazka";
 import type { ParsedZakazka } from "../src/core/zakazky/zakazkaFields";
 import type { ParsedObjednavka } from "../src/core/zakazky/objednavkaFields";
 

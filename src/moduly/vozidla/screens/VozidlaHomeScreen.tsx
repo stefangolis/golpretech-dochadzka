@@ -12,29 +12,29 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useQueryClient } from "@tanstack/react-query";
-import type { Rezervacia } from "../../api/rezervacieFields";
-import type { Vozidlo } from "../../api/vozidlaFields";
-import { fetchRezervacieVRozsahu } from "../../api/rezervacieData";
-import { ConfirmDialog } from "../../core/components/ConfirmDialog";
-import { RangeCalendarModal } from "../../components/RangeCalendarModal";
-import { cs } from "../../core/i18n/cs";
-import { useAuth } from "../../core/auth/AuthContext";
+import type { Rezervacia } from "../api/rezervacieFields";
+import type { Vozidlo } from "../api/vozidlaFields";
+import { fetchRezervacieVRozsahu } from "../api/rezervacieData";
+import { ConfirmDialog } from "../../../core/components/ConfirmDialog";
+import { RangeCalendarModal } from "../components/RangeCalendarModal";
+import { cs } from "../i18n/cs";
+import { useAuth } from "../../../core/auth/AuthContext";
 import {
   useMojeRezervacie,
   useRezervacie,
   useVozidla,
   useZmenitKoniecRezervacie,
   useZrusitRezervaciu,
-} from "../../hooks/useVozidla";
-import type { RootStackParamList } from "../../core/navigation/typy";
-import { colors, font, spacing } from "../../core/theme";
+} from "../hooks/useVozidla";
+import type { RootStackParamList } from "../../../core/navigation/typy";
+import { colors, font, spacing } from "../../../core/theme";
 import {
   addDaysDateOnly,
   daysAheadDateOnly,
   formatDateShort,
   inclusiveDayCount,
   todayDateOnly,
-} from "../../core/utils/dates";
+} from "../../../core/utils/dates";
 import {
   dostupnostVozidla,
   formatRezervaciaObdobie,
@@ -46,8 +46,8 @@ import {
   obsadeneDniVozidla,
   REZERVACIA_MAX_DAYS,
   REZERVACIA_MAX_DAYS_AHEAD,
-} from "../../utils/rezervacie";
-import { synchronizovatNotifikacieRezervacii } from "../../utils/rezervacieNotifikacie";
+} from "../utils/rezervacie";
+import { synchronizovatNotifikacieRezervacii } from "../utils/rezervacieNotifikacie";
 import type { VozidlaStackParamList } from "./VozidlaNavigator";
 
 type Nav = NativeStackNavigationProp<RootStackParamList & VozidlaStackParamList>;

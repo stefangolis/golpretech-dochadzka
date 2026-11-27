@@ -1,6 +1,6 @@
-import { env } from "../core/config/env";
-import { cs } from "../core/i18n/cs";
-import { toSharePointDateTime } from "../core/utils/dates";
+import { env } from "../../../core/config/env";
+import { cs } from "../i18n/cs";
+import { toSharePointDateTime } from "../../../core/utils/dates";
 import {
   fetchListColumns,
   fieldString,
@@ -8,7 +8,7 @@ import {
   resolveListColumn,
   resolveListColumnExact,
   type ListColumnInfo,
-} from "../core/api/listColumns";
+} from "../../../core/api/listColumns";
 
 export type RezervaciaStav =
   | "Rezervovane"

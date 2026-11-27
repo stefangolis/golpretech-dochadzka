@@ -1,12 +1,12 @@
 import { useMemo } from "react";
-import { cs } from "../core/i18n/cs";
-import type { StavDlazdice } from "../core/moduly/typy";
-import { pragueTimeLabel } from "../core/utils/pragueCas";
+import { cs } from "../i18n/cs";
+import type { StavDlazdice } from "../../../core/moduly/typy";
+import { pragueTimeLabel } from "../../../core/utils/pragueCas";
 import { vypocitajDen } from "../utils/dochadzkaVypocet";
 import { useDochadzkaDnes } from "./useDochadzka";
 import { useNaSchvalenie } from "./useDochadzkaZiadosti";
 
-const T = cs.hub;
+const T = cs.dlazdica;
 
 export function useStavDlazdiceDochadzka(): StavDlazdice {
   const dochadzka = useDochadzkaDnes();

@@ -1,5 +1,5 @@
-import { env } from "../core/config/env";
-import { cs } from "../core/i18n/cs";
+import { env } from "../../../core/config/env";
+import { cs } from "../i18n/cs";
 import {
   rozdelPreZrusenie,
   smieRozhodnut,
@@ -14,7 +14,7 @@ import {
   requireExactColumn,
   resolveListColumn,
   resolveListColumnExact,
-} from "../core/api/listColumns";
+} from "../../../core/api/listColumns";
 import {
   createSharePointItem,
   escapeODataString,
@@ -22,7 +22,7 @@ import {
   listAllSharePointItems,
   parseGraphErrorBody,
   updateSharePointItemFields,
-} from "../core/api/sharepointClient";
+} from "../../../core/api/sharepointClient";
 
 export type ZiadostColumnMap = {
   title: string;

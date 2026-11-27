@@ -9,32 +9,31 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { BottomSheetModal } from "../core/components/BottomSheetModal";
+import { BottomSheetModal } from "../../../core/components/BottomSheetModal";
 import { CalendarModal } from "./CalendarModal";
-import { ConfirmDialog } from "../core/components/ConfirmDialog";
-import { FormScrollView } from "../core/components/FormScrollView";
+import { ConfirmDialog } from "../../../core/components/ConfirmDialog";
+import { FormScrollView } from "../../../core/components/FormScrollView";
 import { UkonPickerModal } from "./UkonPickerModal";
-import { WorkItemPickerModal } from "../core/zakazky/WorkItemPickerModal";
+import { WorkItemPickerModal } from "../../../core/zakazky/WorkItemPickerModal";
 import { findUkonByNazov } from "../api/ukonFields";
-import { enrichZakazkyLookupForEntries } from "../core/zakazky/zakazkyData";
+import { enrichZakazkyLookupForEntries } from "../../../core/zakazky/zakazkyData";
 import { MINUTE_PRESETS } from "../constants/minutes";
-import { useAuth } from "../core/auth/AuthContext";
+import { useAuth } from "../../../core/auth/AuthContext";
 import { useUpdateTimeEntry } from "../hooks/useMyEntries";
 import { useUkony } from "../hooks/useUkony";
-import { useWorkCatalog } from "../core/zakazky/useWorkItems";
-import { type ZakazkaLookup } from "../core/zakazky/workItemsPicker";
-import { cs } from "../core/i18n/cs";
-import { colors, font, spacing } from "../core/theme";
+import { useWorkCatalog } from "../../../core/zakazky/useWorkItems";
+import { type ZakazkaLookup } from "../../../core/zakazky/workItemsPicker";
+import { cs } from "../i18n/cs";
+import { isEditableEntryDate, myEntriesMinDateOnly } from "../utils/zapisDatumy";
+import { colors, font, spacing } from "../../../core/theme";
 import type { UkonItem } from "../types/ukon";
-import type { WorkItem } from "../core/zakazky/types";
+import type { WorkItem } from "../../../core/zakazky/types";
 import {
   daysAgoDateOnly,
   formatDateShort,
   formatDateSk,
-  isEditableEntryDate,
-  myEntriesMinDateOnly,
   todayDateOnly,
-} from "../core/utils/dates";
+} from "../../../core/utils/dates";
 import {
   LIMIT_MINUT,
   skontrolujMinuty,
@@ -385,7 +384,7 @@ function EditEntryModal({
       {formatTimeEntryWorkLine(entry, zakazkyById)}
     </Text>
   ) : (
-    <Text style={styles.selectPlaceholder}>{T.vyberteZakazku}</Text>
+    <Text style={styles.selectPlaceholder}>{cs.picker.vyberteZakazku}</Text>
   );
 
   return (

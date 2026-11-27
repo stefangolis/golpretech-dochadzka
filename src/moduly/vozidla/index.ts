@@ -1,7 +1,7 @@
-import { cs } from "../../core/i18n/cs";
+import { cs } from "./i18n/cs";
 import type { ModulPopis } from "../../core/moduly/typy";
-import { useStavDlazdiceVozidla } from "../../hooks/useStavDlazdiceVozidla";
-import { VozidlaNavigator } from "./VozidlaNavigator";
+import { useStavDlazdiceVozidla } from "./hooks/useStavDlazdice";
+import { VozidlaNavigator } from "./screens/VozidlaNavigator";
 
 export const vozidlaModul: ModulPopis = {
   id: "vozidla",

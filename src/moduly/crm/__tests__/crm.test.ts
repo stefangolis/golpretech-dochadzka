@@ -25,8 +25,8 @@ import {
   type CrmObjednavka,
   type CrmPonuka,
   type FirmyFilter,
-} from "../crm";
-import { den, DNES, pouziFixnyCas } from "../../core/__tests__/fixnyCas";
+} from "../utils/crm";
+import { den, DNES, pouziFixnyCas } from "../../../core/__tests__/fixnyCas";
 
 const NBSP = "\u00A0";
 

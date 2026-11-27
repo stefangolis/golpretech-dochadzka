@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { obsadeneDni, povolenyRozsah, rozpisNovuZiadost } from "../dochadzkaZiadosti";
+import { obsadeneDni, povolenyRozsah, rozpisNovuZiadost } from "../utils/dochadzkaZiadosti";
 import {
   dovodNevolitelnosti,
   jeVolitelnyDen,
@@ -9,8 +9,8 @@ import {
   prepniDen,
   pridajRozsah,
   type PravidlaVyberu,
-} from "../vyberDni";
-import { den, DNES, iso, pouziFixnyCas, ROK } from "../../core/__tests__/fixnyCas";
+} from "../utils/vyberDni";
+import { den, DNES, iso, pouziFixnyCas, ROK } from "../../../core/__tests__/fixnyCas";
 
 pouziFixnyCas();
 

@@ -1,6 +1,6 @@
-import { env } from "../../core/config/env";
-import { cs } from "../../core/i18n/cs";
-import { fetchSiteLists } from "../../core/api/sharepointClient";
+import { env } from "../../../core/config/env";
+import { cs } from "../i18n/cs";
+import { fetchSiteLists } from "../../../core/api/sharepointClient";
 
 export type CrmListIds = {
   firmy: string;

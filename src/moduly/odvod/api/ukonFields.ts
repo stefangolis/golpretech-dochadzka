@@ -1,4 +1,4 @@
-import { env } from "../core/config/env";
+import { env } from "../../../core/config/env";
 import { FALLBACK_UKONY } from "../constants/ukon";
 import type { UkonItem } from "../types/ukon";
 import {
@@ -7,8 +7,8 @@ import {
   asSharePointValue,
   asSharePointYesNo,
   resolveListColumn,
-} from "../core/api/listColumns";
-import { listAllSharePointItems } from "../core/api/sharepointClient";
+} from "../../../core/api/listColumns";
+import { listAllSharePointItems } from "../../../core/api/sharepointClient";
 
 export type UkonColumnMap = {
   title: string;

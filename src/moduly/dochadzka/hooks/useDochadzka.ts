@@ -15,9 +15,9 @@ import type {
   DochadzkaZdroj,
   NovaUdalost,
 } from "../api/dochadzkaFields";
-import { useAuth } from "../core/auth/AuthContext";
-import { usePragueToday } from "../core/hooks/usePragueToday";
-import { cs } from "../core/i18n/cs";
+import { useAuth } from "../../../core/auth/AuthContext";
+import { usePragueToday } from "../../../core/hooks/usePragueToday";
+import { cs } from "../i18n/cs";
 import {
   nacitajFrontu,
   nacitajPoslednyZapis,
@@ -29,7 +29,7 @@ import {
 } from "../utils/dochadzkaFronta";
 import { type DochadzkaTyp } from "../utils/dochadzkaVypocet";
 import { nacitajHlasZapnuty, povedzPotvrdenie, ulozHlasZapnuty } from "../utils/hlas";
-import { isNetworkError, isOffline } from "../core/utils/network";
+import { isNetworkError, isOffline } from "../../../core/utils/network";
 import {
   nastavListenerStavuNfc,
   zistiNfcStav,
@@ -39,7 +39,7 @@ import {
   pragueDateKey,
   pragueDayRangeUtc,
   pragueMonthRangeUtc,
-} from "../core/utils/pragueCas";
+} from "../../../core/utils/pragueCas";
 
 const QK = "dochadzka";
 

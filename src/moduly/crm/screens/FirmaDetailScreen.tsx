@@ -11,11 +11,11 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { useCrmDoklady, useCrmFirma, useCrmPolozky } from "../../hooks/useCrm";
-import { usePragueToday } from "../../core/hooks/usePragueToday";
-import { ui } from "../../core/components/ui";
-import { cs } from "../../core/i18n/cs";
-import { colors, font, spacing } from "../../core/theme";
+import { useCrmDoklady, useCrmFirma, useCrmPolozky } from "../hooks/useCrm";
+import { usePragueToday } from "../../../core/hooks/usePragueToday";
+import { ui } from "../../../core/components/ui";
+import { cs } from "../i18n/cs";
+import { colors, font, spacing } from "../../../core/theme";
 import {
   emailUrl,
   formatCastka,
@@ -29,7 +29,7 @@ import {
   type CrmFaktura,
   type CrmObjednavka,
   type CrmPonuka,
-} from "../../utils/crm";
+} from "../utils/crm";
 import type { CrmStackParamList } from "./CrmNavigator";
 
 type Props = NativeStackScreenProps<CrmStackParamList, "CrmFirma">;

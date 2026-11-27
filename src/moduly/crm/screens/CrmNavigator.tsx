@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { ConfirmDialog } from "../../core/components/ConfirmDialog";
-import { useMojeOpravnenia } from "../../core/opravnenia/useMojeOpravnenia";
-import { cs } from "../../core/i18n/cs";
-import { navigationRef } from "../../core/navigation/navigationRef";
-import { colors } from "../../core/theme";
-import type { CrmFirma } from "../../utils/crm";
+import { ConfirmDialog } from "../../../core/components/ConfirmDialog";
+import { useMojeOpravnenia } from "../../../core/opravnenia/useMojeOpravnenia";
+import { cs } from "../i18n/cs";
+import { navigationRef } from "../../../core/navigation/navigationRef";
+import { colors } from "../../../core/theme";
+import type { CrmFirma } from "../utils/crm";
 import { CrmDomovScreen } from "./CrmDomovScreen";
 import { FirmaDetailScreen } from "./FirmaDetailScreen";
 

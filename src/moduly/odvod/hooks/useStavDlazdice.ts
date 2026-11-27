@@ -1,10 +1,10 @@
 import { useMemo } from "react";
-import { cs } from "../core/i18n/cs";
-import type { StavDlazdice } from "../core/moduly/typy";
-import { todayDateOnly } from "../core/utils/dates";
+import { cs } from "../i18n/cs";
+import type { StavDlazdice } from "../../../core/moduly/typy";
+import { todayDateOnly } from "../../../core/utils/dates";
 import { useMyEntries } from "./useMyEntries";
 
-const T = cs.hub;
+const T = cs.dlazdica;
 
 export function useStavDlazdiceOdvod(): StavDlazdice {
   const myEntriesQuery = useMyEntries();

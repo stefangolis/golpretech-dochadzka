@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { vyberNfcZvuk } from "../nfcZvuk";
+import { vyberNfcZvuk } from "../utils/nfcZvuk";
 
 describe("vyberNfcZvuk", () => {
   it("priložení se známým přístupem a zapnutým zvukem = krátké pípnutí", () => {

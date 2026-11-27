@@ -1,6 +1,6 @@
-import { env } from "../core/config/env";
-import { cs } from "../core/i18n/cs";
-import { graphFetch, parseGraphErrorBody } from "../core/api/sharepointClient";
+import { env } from "../../../core/config/env";
+import { cs } from "../i18n/cs";
+import { graphFetch, parseGraphErrorBody } from "../../../core/api/sharepointClient";
 
 const LIBRARY_NAME = "VozidlaFotky";
 

@@ -1,7 +1,7 @@
-import { cs } from "../../core/i18n/cs";
+import { cs } from "./i18n/cs";
 import type { ModulPopis } from "../../core/moduly/typy";
-import { useStavDlazdiceCrm } from "../../hooks/useStavDlazdiceCrm";
-import { CrmPristupGate } from "./CrmNavigator";
+import { useStavDlazdiceCrm } from "./hooks/useStavDlazdice";
+import { CrmPristupGate } from "./screens/CrmNavigator";
 
 export const crmModul: ModulPopis = {
   id: "crm",

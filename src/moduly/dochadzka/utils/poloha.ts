@@ -1,5 +1,5 @@
 import * as Location from "expo-location";
-import { withTimeout } from "../core/utils/network";
+import { withTimeout } from "../../../core/utils/network";
 
 export const POLOHA_NEPOVOLENE = "nepovolene";
 export const POLOHA_NEDOSTUPNA = "nedostupna";

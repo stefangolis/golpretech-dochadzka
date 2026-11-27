@@ -4,8 +4,8 @@ import { nacitajHlasZapnuty } from "./hlas";
 import { vyberNfcZvuk, type NfcZvuk, type NfcZvukOkamzik } from "./nfcZvuk";
 
 const ZDROJE: Record<NfcZvuk, number> = {
-  pip: require("../../assets/sounds/nfc-pip.wav"),
-  neznamy: require("../../assets/sounds/nfc-neznamy.wav"),
+  pip: require("../../../../assets/sounds/nfc-pip.wav"),
+  neznamy: require("../../../../assets/sounds/nfc-neznamy.wav"),
 };
 
 let players: Partial<Record<NfcZvuk, AudioPlayer>> | null = null;

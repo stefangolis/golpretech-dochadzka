@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { UdalostPreVypocet } from "../dochadzkaVypocet";
+import type { UdalostPreVypocet } from "../utils/dochadzkaVypocet";
 import {
   AUTO_POTVRDENIE_MS,
   relevantneTypy,
   stavPreZapis,
   TYPY_V_PRACI,
-} from "../dochadzkaZapis";
-import { DNES, iso, pouziFixnyCas } from "../../core/__tests__/fixnyCas";
+} from "../utils/dochadzkaZapis";
+import { DNES, iso, pouziFixnyCas } from "../../../core/__tests__/fixnyCas";
 
 pouziFixnyCas();
 

@@ -6,7 +6,7 @@ import {
   vypocitajMesiac,
   zaokruhliNadol,
   type UdalostPreVypocet,
-} from "../dochadzkaVypocet";
+} from "../utils/dochadzkaVypocet";
 import {
   pragueDateKey,
   pragueDayRangeUtc,
@@ -15,8 +15,8 @@ import {
   pragueTimeLabel,
   shiftMonth,
   pridajDni,
-} from "../../core/utils/pragueCas";
-import { den, DNES, iso, MESIAC, pouziFixnyCas, ROK } from "../../core/__tests__/fixnyCas";
+} from "../../../core/utils/pragueCas";
+import { den, DNES, iso, MESIAC, pouziFixnyCas, ROK } from "../../../core/__tests__/fixnyCas";
 
 pouziFixnyCas();
 

@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { skontrolujMinuty } from "../odvodMinuty";
+import { skontrolujMinuty } from "../utils/odvodMinuty";
 import {
   nadpisDna,
   nahradZapis,
   orezDni,
   zoskupZapisyPodlaDna,
   type ZapisPreZoznam,
-} from "../odvodZapisy";
-import { den, DNES, iso, pouziFixnyCas } from "../../core/__tests__/fixnyCas";
+} from "../utils/odvodZapisy";
+import { den, DNES, iso, pouziFixnyCas } from "../../../core/__tests__/fixnyCas";
 
 pouziFixnyCas();
 

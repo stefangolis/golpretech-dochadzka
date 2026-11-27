@@ -9,9 +9,9 @@ import {
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
-import { ConfirmDialog } from "../core/components/ConfirmDialog";
-import { cs } from "../core/i18n/cs";
-import { colors, font, spacing } from "../core/theme";
+import { ConfirmDialog } from "../../../core/components/ConfirmDialog";
+import { cs } from "../i18n/cs";
+import { colors, font, spacing } from "../../../core/theme";
 
 const MAX_SIDE = 1280;
 const JPEG_QUALITY = 0.7;

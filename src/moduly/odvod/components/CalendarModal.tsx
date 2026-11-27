@@ -7,15 +7,11 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { cs } from "../core/i18n/cs";
-import { DNY_TYDNE_OD_PONDELI, formatMesicRok } from "../core/i18n/datum";
-import { colors, font, spacing } from "../core/theme";
-import {
-  minEntryDateOnly,
-  parseDateOnly,
-  todayDateOnly,
-  toDateOnly,
-} from "../core/utils/dates";
+import { cs } from "../i18n/cs";
+import { minEntryDateOnly } from "../utils/zapisDatumy";
+import { DNY_TYDNE_OD_PONDELI, formatMesicRok } from "../../../core/i18n/datum";
+import { colors, font, spacing } from "../../../core/theme";
+import { parseDateOnly, todayDateOnly, toDateOnly } from "../../../core/utils/dates";
 
 type Props = {
   visible: boolean;

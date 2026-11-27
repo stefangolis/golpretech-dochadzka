@@ -2,7 +2,7 @@ import type { TimeEntry } from "../types/timeEntry";
 import {
   formatEntryZakazkaLabel,
   type ZakazkaLookup,
-} from "../core/zakazky/workItemsPicker";
+} from "../../../core/zakazky/workItemsPicker";
 
 export function formatTimeEntryWorkLine(
   entry: Pick<TimeEntry, "zakazkaId" | "cisloObjednavky">,

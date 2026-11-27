@@ -2,8 +2,8 @@
  * Výpočet dochádzky — čistý modul bez React Native závislostí (použije ho aj sync služba).
  * Všetky časy sú ISO UTC, deň sa určuje v pásme Europe/Prague.
  */
-import { cs } from "../core/i18n/cs";
-import { pad2, pragueDateKey, pragueDayStartUtcMs } from "../core/utils/pragueCas";
+import { cs } from "../i18n/cs";
+import { pad2, pragueDateKey, pragueDayStartUtcMs } from "../../../core/utils/pragueCas";
 
 export const DOCHADZKA_TYPY = [
   "Prichod",

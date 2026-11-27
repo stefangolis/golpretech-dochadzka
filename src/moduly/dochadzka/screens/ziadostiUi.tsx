@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { cs } from "../../core/i18n/cs";
-import { colors, font, spacing } from "../../core/theme";
+import { cs } from "../i18n/cs";
+import { colors, font, spacing } from "../../../core/theme";
 import {
   CAST_DNA_LABEL,
   formatHodiny,
@@ -11,8 +11,8 @@ import {
   ziadostStavLabel,
   type CastDna,
   type ZiadostSkupina,
-} from "../../utils/dochadzkaZiadosti";
-import { ui } from "../../core/components/ui";
+} from "../utils/dochadzkaZiadosti";
+import { ui } from "../../../core/components/ui";
 
 const T = cs.zadosti.seznam;
 

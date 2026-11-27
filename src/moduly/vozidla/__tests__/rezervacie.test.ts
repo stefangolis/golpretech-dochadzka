@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mozeZrusitRezervaciu } from "../rezervacie";
+import { mozeZrusitRezervaciu } from "../utils/rezervacie";
 
 describe("zrušenie rezervácie", () => {
   it("zrušiť sa dá len Rezervovane; Prevzate sa odovzdáva", () => {

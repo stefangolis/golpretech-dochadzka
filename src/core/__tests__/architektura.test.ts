@@ -7,27 +7,26 @@ import { describe, expect, it } from "vitest";
  * Pravidlá importov:
  * - core importuje len core,
  * - moduly/<x> importuje len core a seba,
- * - hub importuje core, hub a vstupné body modulov (index.ts),
- * - ostatné súbory (staré umiestnenie) neimportujú hub.
+ * - hub importuje core, hub a vstupné body modulov (moduly/<x>/index.ts),
+ * - iné súbory v src (mimo core / hub / moduly) nesmú existovať.
  */
 
 const SRC = fileURLToPath(new URL("../..", import.meta.url));
 /** Samotest nižšie obsahuje úmyselne zlé importy v reťazcoch. */
 const TENTO_SUBOR = "core/__tests__/architektura.test.ts";
 
-type Zona = { druh: "core" | "hub" | "modul" | "ostatne"; modul?: string };
+type Zona = { druh: "core" | "hub" | "modul" | "mimo"; modul?: string };
 
 function zona(rel: string): Zona {
   if (rel.startsWith("core/")) return { druh: "core" };
   if (rel.startsWith("hub/")) return { druh: "hub" };
   const m = /^moduly\/([^/]+)\//.exec(rel);
   if (m) return { druh: "modul", modul: m[1] };
-  return { druh: "ostatne" };
+  return { druh: "mimo" };
 }
 
-/** Vstupný bod modulu: moduly/<x>/index.ts (do presunu modulov aj screens/<x>/index.ts). */
 function jeVstupModulu(rel: string): boolean {
-  return /^(moduly|screens)\/[^/]+\/index\.tsx?$/.test(rel);
+  return /^moduly\/[^/]+\/index\.tsx?$/.test(rel);
 }
 
 const SPEC_RE =
@@ -57,8 +56,8 @@ function povolene(odkial: string, kam: string): boolean {
       return k.druh === "core" || (k.druh === "modul" && k.modul === z.modul);
     case "hub":
       return k.druh === "core" || k.druh === "hub" || jeVstupModulu(kam);
-    case "ostatne":
-      return k.druh !== "hub";
+    case "mimo":
+      return false;
   }
 }
 
@@ -66,6 +65,10 @@ function najdiPorusenia(subory: ReadonlyMap<string, string>): string[] {
   const mena = new Set(subory.keys());
   const out: string[] = [];
   for (const [rel, obsah] of subory) {
+    if (zona(rel).druh === "mimo") {
+      out.push(`${rel}: súbor je mimo core / hub / moduly`);
+      continue;
+    }
     for (const spec of relativneImporty(obsah)) {
       const ciel = vyries(mena, rel, spec);
       if (!ciel) {
@@ -100,22 +103,22 @@ describe("architektúra importov", () => {
     expect(najdiPorusenia(subory)).toEqual([]);
   });
 
-  it("kontrola odhalí import medzi modulmi a z core do modulu", () => {
+  it("kontrola odhalí import medzi modulmi, z core do modulu a súbor mimo zón", () => {
     const subory = new Map([
       ["core/a.ts", 'import { b } from "../moduly/odvod/b";'],
-      ["moduly/odvod/b.ts", 'import { c } from "../vozidla/c";\nimport { a } from "../../core/a";'],
+      ["moduly/odvod/b.ts", 'import { c } from "../vozidla/c";\nimport { a } from "../../core/a";\nimport { y } from "./chyba";'],
       ["moduly/vozidla/c.ts", 'export const c = require("../odvod/b");'],
       ["moduly/vozidla/index.ts", 'import "./c";'],
       ["hub/h.ts", 'import { b } from "../moduly/odvod/b";\nimport { v } from "../moduly/vozidla";'],
-      ["utils/x.ts", 'import { h } from "../hub/h";\nimport { y } from "./chyba";'],
+      ["utils/x.ts", 'import { h } from "../hub/h";'],
     ]);
     expect(najdiPorusenia(subory)).toEqual([
       'core/a.ts: nepovolený import "../moduly/odvod/b" (moduly/odvod/b.ts)',
       'moduly/odvod/b.ts: nepovolený import "../vozidla/c" (moduly/vozidla/c.ts)',
+      'moduly/odvod/b.ts: import "./chyba" sa nedá nájsť',
       'moduly/vozidla/c.ts: nepovolený import "../odvod/b" (moduly/odvod/b.ts)',
       'hub/h.ts: nepovolený import "../moduly/odvod/b" (moduly/odvod/b.ts)',
-      'utils/x.ts: nepovolený import "../hub/h" (hub/h.ts)',
-      'utils/x.ts: import "./chyba" sa nedá nájsť',
+      'utils/x.ts: súbor je mimo core / hub / moduly',
     ]);
   });
 });

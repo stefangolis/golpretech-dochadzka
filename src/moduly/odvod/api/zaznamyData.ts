@@ -1,11 +1,9 @@
-import { env } from "../core/config/env";
-import { cs } from "../core/i18n/cs";
+import { env } from "../../../core/config/env";
+import { cs } from "../i18n/cs";
+import { myEntriesMinDateOnly } from "../utils/zapisDatumy";
 import type { TimeEntry } from "../types/timeEntry";
 import { zoradZapisy } from "../utils/odvodZapisy";
-import {
-  myEntriesMinDateOnly,
-  todayDateOnly,
-} from "../core/utils/dates";
+import { todayDateOnly } from "../../../core/utils/dates";
 import {
   buildTimeEntryCreateFields,
   buildTimeEntryUpdateFields,
@@ -17,13 +15,13 @@ import {
   readTimeEntryFromFields,
   validateCreatePayload,
 } from "./timeEntryFields";
-import { asSharePointValue } from "../core/api/listColumns";
+import { asSharePointValue } from "../../../core/api/listColumns";
 import {
   createSharePointItem,
   escapeODataString,
   listAllSharePointItems,
   updateSharePointItemFields,
-} from "../core/api/sharepointClient";
+} from "../../../core/api/sharepointClient";
 
 function asString(v: unknown): string {
   return asSharePointValue(v);

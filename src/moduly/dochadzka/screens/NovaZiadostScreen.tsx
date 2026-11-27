@@ -10,21 +10,21 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { ConfirmDialog } from "../../core/components/ConfirmDialog";
-import { FormScrollView } from "../../core/components/FormScrollView";
-import { VyberDniKalendarModal } from "../../components/VyberDniKalendarModal";
-import { usePragueToday } from "../../core/hooks/usePragueToday";
-import { useMojeOpravnenia } from "../../core/opravnenia/useMojeOpravnenia";
-import { DEFAULT_DENNY_FOND_HOD } from "../../core/opravnenia/opravnenia";
-import { ui } from "../../core/components/ui";
+import { ConfirmDialog } from "../../../core/components/ConfirmDialog";
+import { FormScrollView } from "../../../core/components/FormScrollView";
+import { VyberDniKalendarModal } from "../components/VyberDniKalendarModal";
+import { usePragueToday } from "../../../core/hooks/usePragueToday";
+import { useMojeOpravnenia } from "../../../core/opravnenia/useMojeOpravnenia";
+import { DEFAULT_DENNY_FOND_HOD } from "../../../core/opravnenia/opravnenia";
+import { ui } from "../../../core/components/ui";
 import {
   CHYBA_BEZ_NADRIADENEHO,
   useMojeZiadosti,
   useVytvorZiadost,
-} from "../../hooks/useDochadzkaZiadosti";
-import { cs } from "../../core/i18n/cs";
-import { formatDenKratce } from "../../core/i18n/datum";
-import { colors, font, spacing } from "../../core/theme";
+} from "../hooks/useDochadzkaZiadosti";
+import { cs } from "../i18n/cs";
+import { formatDenKratce } from "../../../core/i18n/datum";
+import { colors, font, spacing } from "../../../core/theme";
 import {
   AUTO_SCHVALENE_DRUHY,
   CAST_DNA,
@@ -50,8 +50,8 @@ import {
   type DenNahradnehoVolna,
   type NovaZiadostVstup,
   type ZiadostDruh,
-} from "../../utils/dochadzkaZiadosti";
-import type { PravidlaVyberu } from "../../utils/vyberDni";
+} from "../utils/dochadzkaZiadosti";
+import type { PravidlaVyberu } from "../utils/vyberDni";
 import type { DochadzkaStackParamList } from "./DochadzkaNavigator";
 
 type Props = NativeStackScreenProps<DochadzkaStackParamList, "DochadzkaNovaZiadost">;

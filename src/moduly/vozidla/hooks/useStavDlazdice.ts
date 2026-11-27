@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import { cs } from "../core/i18n/cs";
-import type { StavDlazdice } from "../core/moduly/typy";
-import { todayDateOnly } from "../core/utils/dates";
+import { cs } from "../i18n/cs";
+import type { StavDlazdice } from "../../../core/moduly/typy";
+import { todayDateOnly } from "../../../core/utils/dates";
 import { hubVozidlaStatusText } from "../utils/rezervacie";
 import { useMojeRezervacie, useVozidla } from "./useVozidla";
 

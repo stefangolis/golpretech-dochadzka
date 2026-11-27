@@ -1,8 +1,8 @@
-import { cs } from "../../core/i18n/cs";
+import { cs } from "./i18n/cs";
 import type { ModulPopis } from "../../core/moduly/typy";
-import { useStavDlazdiceDochadzka } from "../../hooks/useStavDlazdiceDochadzka";
-import { DochadzkaPristupGate } from "./DochadzkaNavigator";
-import { DochadzkaNfcBridge } from "./DochadzkaNfcBridge";
+import { useStavDlazdiceDochadzka } from "./hooks/useStavDlazdice";
+import { DochadzkaPristupGate } from "./screens/DochadzkaNavigator";
+import { DochadzkaNfcBridge } from "./screens/DochadzkaNfcBridge";
 
 export const dochadzkaModul: ModulPopis = {
   id: "dochadzka",

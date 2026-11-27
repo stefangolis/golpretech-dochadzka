@@ -1,7 +1,7 @@
-import { cs } from "../../core/i18n/cs";
+import { cs } from "./i18n/cs";
 import type { ModulPopis } from "../../core/moduly/typy";
-import { useStavDlazdiceOdvod } from "../../hooks/useStavDlazdiceOdvod";
-import { HomeScreen } from "../HomeScreen";
+import { useStavDlazdiceOdvod } from "./hooks/useStavDlazdice";
+import { HomeScreen } from "./screens/HomeScreen";
 
 export const odvodModul: ModulPopis = {
   id: "odvod",

@@ -17,9 +17,9 @@ import {
 import { buildRezervaciaTitle } from "../api/rezervacieFields";
 import { nahratFotkyRezervacie } from "../api/vozidlaFotky";
 import { fetchVozidla } from "../api/vozidlaFields";
-import { useAuth } from "../core/auth/AuthContext";
-import { cs } from "../core/i18n/cs";
-import { todayDateOnly } from "../core/utils/dates";
+import { useAuth } from "../../../core/auth/AuthContext";
+import { cs } from "../i18n/cs";
+import { todayDateOnly } from "../../../core/utils/dates";
 import {
   naplanovatNotifikaciuRezervacie,
   zrusitNotifikaciuRezervacie,

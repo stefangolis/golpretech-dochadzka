@@ -2,8 +2,8 @@
  * Žiadosti dochádzky (DochadzkaZiadosti) — čistý modul bez React Native závislostí.
  * Jedna položka v SharePointe = jeden deň; viacdenná žiadosť drží skupinu v Title ("#id").
  */
-import { cs, pocetDni } from "../core/i18n/cs";
-import { formatDatumKratce, formatDenKratce, formatRozsahDni } from "../core/i18n/datum";
+import { pocetDni } from "../../../core/i18n/cs";
+import { formatDatumKratce, formatDenKratce, formatRozsahDni } from "../../../core/i18n/datum";
 import {
   pad2,
   pragueDateKey,
@@ -11,8 +11,9 @@ import {
   pragueMinutyDna,
   pridajDni,
   utcFromKey,
-} from "../core/utils/pragueCas";
-import { DEFAULT_DENNY_FOND_HOD } from "../core/opravnenia/opravnenia";
+} from "../../../core/utils/pragueCas";
+import { DEFAULT_DENNY_FOND_HOD } from "../../../core/opravnenia/opravnenia";
+import { cs } from "../i18n/cs";
 
 export const ZIADOST_DRUHY = [
   "SluzobnaCesta",

@@ -2,13 +2,13 @@
  * CRM dáta zo SharePointu (len čítanie). Filtruje sa vždy na serveri cez indexované stĺpce
  * a po stránkach – celý zoznam sa nikdy nesťahuje.
  */
-import { env } from "../../core/config/env";
-import { cs } from "../../core/i18n/cs";
+import { env } from "../../../core/config/env";
+import { cs } from "../i18n/cs";
 import {
   crmObchodnici,
   type CrmObchodnik,
   type CrmRola,
-} from "../../core/opravnenia/opravnenia";
+} from "../../../core/opravnenia/opravnenia";
 import {
   buildDokladyFilter,
   buildFirmaFilter,
@@ -32,9 +32,9 @@ import {
   type CrmPolozka,
   type CrmPonuka,
   type FirmyFilter,
-} from "../../utils/crm";
-import { nacitajOpravneniaZaznamy } from "../../core/opravnenia/opravneniaData";
-import { graphFetch, parseGraphErrorBody } from "../../core/api/sharepointClient";
+} from "../utils/crm";
+import { nacitajOpravneniaZaznamy } from "../../../core/opravnenia/opravneniaData";
+import { graphFetch, parseGraphErrorBody } from "../../../core/api/sharepointClient";
 import { getCrmListIds } from "./crmListy";
 
 type Row = { id: string; fields: Record<string, unknown> };

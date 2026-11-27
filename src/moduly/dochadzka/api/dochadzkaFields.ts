@@ -1,5 +1,5 @@
-import { cs } from "../core/i18n/cs";
-import { env } from "../core/config/env";
+import { cs } from "../i18n/cs";
+import { env } from "../../../core/config/env";
 import { type DochadzkaTyp } from "../utils/dochadzkaVypocet";
 import {
   fetchListColumns,
@@ -7,9 +7,9 @@ import {
   resolveListColumn,
   requireExactColumn,
   resolveListColumnExact,
-} from "../core/api/listColumns";
-import { fetchSiteLists } from "../core/api/sharepointClient";
-import { pragueDateKey } from "../core/utils/pragueCas";
+} from "../../../core/api/listColumns";
+import { fetchSiteLists } from "../../../core/api/sharepointClient";
+import { pragueDateKey } from "../../../core/utils/pragueCas";
 
 export type DochadzkaZdroj = "NFC" | "Mobil" | "Oprava";
 

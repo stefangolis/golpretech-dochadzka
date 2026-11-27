@@ -1,11 +1,11 @@
-import { cachedValue } from "../core/utils/persistentCache";
+import { cachedValue } from "../../../core/utils/persistentCache";
 import {
   nacitajFrontu,
   odstranZFronty,
   oznacChybuVoFronte,
 } from "../utils/dochadzkaFronta";
-import { nacitajMojeOpravnenia } from "../core/opravnenia/opravneniaData";
-import { isNetworkError, withTimeout } from "../core/utils/network";
+import { nacitajMojeOpravnenia } from "../../../core/opravnenia/opravneniaData";
+import { isNetworkError, withTimeout } from "../../../core/utils/network";
 import { normalizeTagUid } from "../utils/nfc";
 import {
   buildUdalostCreateFields,
@@ -17,12 +17,12 @@ import {
   type DochadzkaUdalost,
   type NovaUdalost,
 } from "./dochadzkaFields";
-import { asSharePointYesNo, fieldString } from "../core/api/listColumns";
+import { asSharePointYesNo, fieldString } from "../../../core/api/listColumns";
 import {
   createSharePointItem,
   escapeODataString,
   listAllSharePointItems,
-} from "../core/api/sharepointClient";
+} from "../../../core/api/sharepointClient";
 
 export const DOCHADZKA_CACHE_TTL_MS = 60 * 60_000;
 const ZAPIS_TIMEOUT_MS = 20_000;

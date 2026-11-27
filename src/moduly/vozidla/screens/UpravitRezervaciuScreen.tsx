@@ -15,27 +15,27 @@ import {
 import { useNavigation, useRoute } from "@react-navigation/native";
 import type { RouteProp } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { useAuth } from "../../core/auth/AuthContext";
-import { FormScrollView } from "../../core/components/FormScrollView";
-import { RangeCalendarModal } from "../../components/RangeCalendarModal";
-import { WorkItemPickerModal } from "../../core/zakazky/WorkItemPickerModal";
-import { cs } from "../../core/i18n/cs";
+import { useAuth } from "../../../core/auth/AuthContext";
+import { FormScrollView } from "../../../core/components/FormScrollView";
+import { RangeCalendarModal } from "../components/RangeCalendarModal";
+import { WorkItemPickerModal } from "../../../core/zakazky/WorkItemPickerModal";
+import { cs } from "../i18n/cs";
 import {
   useRezervacie,
   useUpravitRezervaciu,
   useVozidla,
-} from "../../hooks/useVozidla";
-import { useWorkCatalog } from "../../core/zakazky/useWorkItems";
-import { colors, font, spacing } from "../../core/theme";
-import type { WorkItem } from "../../core/zakazky/types";
-import { formatEntryZakazkaLabel } from "../../core/zakazky/workItemsPicker";
-import { zakazkaKluc } from "../../core/zakazky/jedinecneZakazky";
-import { fetchRezervacieVRozsahu } from "../../api/rezervacieData";
+} from "../hooks/useVozidla";
+import { useWorkCatalog } from "../../../core/zakazky/useWorkItems";
+import { colors, font, spacing } from "../../../core/theme";
+import type { WorkItem } from "../../../core/zakazky/types";
+import { formatEntryZakazkaLabel } from "../../../core/zakazky/workItemsPicker";
+import { zakazkaKluc } from "../../../core/zakazky/jedinecneZakazky";
+import { fetchRezervacieVRozsahu } from "../api/rezervacieData";
 import {
   daysAheadDateOnly,
   inclusiveDayCount,
   todayDateOnly,
-} from "../../core/utils/dates";
+} from "../../../core/utils/dates";
 import {
   formatRezervaciaObdobie,
   formatTerminRezervace,
@@ -44,7 +44,7 @@ import {
   obsadeneDniVozidla,
   REZERVACIA_MAX_DAYS,
   REZERVACIA_MAX_DAYS_AHEAD,
-} from "../../utils/rezervacie";
+} from "../utils/rezervacie";
 import type { VozidlaStackParamList } from "./VozidlaNavigator";
 
 const T = cs.vozidla;
@@ -221,7 +221,7 @@ export function UpravitRezervaciuScreen() {
               <Text style={styles.selectedLabel}>{zakazkaFallbackLabel}</Text>
             ) : (
               <Text style={styles.selectPlaceholder}>
-                {cs.odvod.vyberteZakazku}
+                {cs.picker.vyberteZakazku}
               </Text>
             )}
           </Pressable>

@@ -24,9 +24,9 @@ import {
   type RozpisKontext,
   type ZiadostPreKontrolu,
   type ZiadostZaznam,
-} from "../dochadzkaZiadosti";
-import { den, denMesiac, DNES, iso, pouziFixnyCas, ROK } from "../../core/__tests__/fixnyCas";
-import { pridajDni } from "../../core/utils/pragueCas";
+} from "../utils/dochadzkaZiadosti";
+import { den, denMesiac, DNES, iso, pouziFixnyCas, ROK } from "../../../core/__tests__/fixnyCas";
+import { pridajDni } from "../../../core/utils/pragueCas";
 
 pouziFixnyCas();
 

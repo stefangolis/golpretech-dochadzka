@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchUkony } from "../api/ukonFields";
-import { useAuth } from "../core/auth/AuthContext";
+import { useAuth } from "../../../core/auth/AuthContext";
 
 export function useUkony() {
   const { getValidAccessToken, user } = useAuth();

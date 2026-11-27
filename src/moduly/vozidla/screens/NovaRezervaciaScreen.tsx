@@ -15,26 +15,26 @@ import {
 } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { useAuth } from "../../core/auth/AuthContext";
-import { BottomSheetModal } from "../../core/components/BottomSheetModal";
-import { FormScrollView } from "../../core/components/FormScrollView";
-import { RangeCalendarModal } from "../../components/RangeCalendarModal";
-import { WorkItemPickerModal } from "../../core/zakazky/WorkItemPickerModal";
-import { cs } from "../../core/i18n/cs";
+import { useAuth } from "../../../core/auth/AuthContext";
+import { BottomSheetModal } from "../../../core/components/BottomSheetModal";
+import { FormScrollView } from "../../../core/components/FormScrollView";
+import { RangeCalendarModal } from "../components/RangeCalendarModal";
+import { WorkItemPickerModal } from "../../../core/zakazky/WorkItemPickerModal";
+import { cs } from "../i18n/cs";
 import {
   useCreateRezervacia,
   useRezervacie,
   useVozidla,
-} from "../../hooks/useVozidla";
-import { useWorkCatalog } from "../../core/zakazky/useWorkItems";
-import { colors, font, spacing } from "../../core/theme";
-import type { WorkItem } from "../../core/zakazky/types";
-import type { Vozidlo } from "../../api/vozidlaFields";
+} from "../hooks/useVozidla";
+import { useWorkCatalog } from "../../../core/zakazky/useWorkItems";
+import { colors, font, spacing } from "../../../core/theme";
+import type { WorkItem } from "../../../core/zakazky/types";
+import type { Vozidlo } from "../api/vozidlaFields";
 import {
   daysAheadDateOnly,
   inclusiveDayCount,
   todayDateOnly,
-} from "../../core/utils/dates";
+} from "../../../core/utils/dates";
 import {
   dostupnostVozidla,
   formatRezervaciaObdobie,
@@ -44,8 +44,8 @@ import {
   obsadeneDniVozidla,
   REZERVACIA_MAX_DAYS,
   REZERVACIA_MAX_DAYS_AHEAD,
-} from "../../utils/rezervacie";
-import { fetchRezervacieVRozsahu } from "../../api/rezervacieData";
+} from "../utils/rezervacie";
+import { fetchRezervacieVRozsahu } from "../api/rezervacieData";
 import type { VozidlaStackParamList } from "./VozidlaNavigator";
 
 const MAX_DAYS = REZERVACIA_MAX_DAYS;
@@ -252,7 +252,7 @@ export function NovaRezervaciaScreen() {
               </View>
             ) : (
               <Text style={styles.selectPlaceholder}>
-                {cs.odvod.vyberteZakazku}
+                {cs.picker.vyberteZakazku}
               </Text>
             )}
           </Pressable>

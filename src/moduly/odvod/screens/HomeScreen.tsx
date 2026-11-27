@@ -17,29 +17,29 @@ import {
 } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { useAuth } from "../core/auth/AuthContext";
-import { BottomSheetModal } from "../core/components/BottomSheetModal";
+import { useAuth } from "../../../core/auth/AuthContext";
+import { BottomSheetModal } from "../../../core/components/BottomSheetModal";
 import { CalendarModal } from "../components/CalendarModal";
-import { ConfirmDialog } from "../core/components/ConfirmDialog";
-import { FormScrollView } from "../core/components/FormScrollView";
-import { cs } from "../core/i18n/cs";
+import { ConfirmDialog } from "../../../core/components/ConfirmDialog";
+import { FormScrollView } from "../../../core/components/FormScrollView";
+import { cs } from "../i18n/cs";
+import { myEntriesMinDateOnly } from "../utils/zapisDatumy";
 import { MyEntriesSection } from "../components/MyEntriesSection";
 import { UkonPickerModal } from "../components/UkonPickerModal";
-import { WorkItemPickerModal } from "../core/zakazky/WorkItemPickerModal";
+import { WorkItemPickerModal } from "../../../core/zakazky/WorkItemPickerModal";
 import { MINUTE_PRESETS } from "../constants/minutes";
 import { useCreateTimeEntry, useMyEntries } from "../hooks/useMyEntries";
 import { useUkony } from "../hooks/useUkony";
-import { useWorkCatalog } from "../core/zakazky/useWorkItems";
-import type { RootStackParamList } from "../core/navigation/typy";
-import { colors, font, spacing } from "../core/theme";
+import { useWorkCatalog } from "../../../core/zakazky/useWorkItems";
+import type { RootStackParamList } from "../../../core/navigation/typy";
+import { colors, font, spacing } from "../../../core/theme";
 import type { UkonItem } from "../types/ukon";
 import {
   daysAgoDateOnly,
   formatDateShort,
   formatDateCs,
-  myEntriesMinDateOnly,
   todayDateOnly,
-} from "../core/utils/dates";
+} from "../../../core/utils/dates";
 import { skontrolujMinuty, textUpozorneniaMinut } from "../utils/odvodMinuty";
 import { parseMinutes, validateTimeEntry } from "../utils/validation";
 
@@ -290,7 +290,7 @@ export function HomeScreen() {
                 </View>
               ) : (
                 <Text style={styles.selectPlaceholder}>
-                  {T.vyberteZakazku}
+                  {cs.picker.vyberteZakazku}
                 </Text>
               )}
             </Pressable>

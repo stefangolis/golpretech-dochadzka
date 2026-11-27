@@ -1,8 +1,8 @@
 import { Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import type { Rezervacia } from "../api/rezervacieFields";
-import { cs } from "../core/i18n/cs";
-import { parseDateOnly } from "../core/utils/dates";
+import { cs } from "../i18n/cs";
+import { parseDateOnly } from "../../../core/utils/dates";
 import { jeAktivnaRezervacia } from "./rezervacie";
 
 const CHANNEL_ID = "rezervacie";

@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import type { UdalostPreVypocet, ZiadostPreVypocet } from "../dochadzkaVypocet";
-import { pridajDni } from "../../core/utils/pragueCas";
+import type { UdalostPreVypocet, ZiadostPreVypocet } from "../utils/dochadzkaVypocet";
+import { pridajDni } from "../../../core/utils/pragueCas";
 import {
   formatDni,
   formatHodinySoZnamienkom,
   mesacnyFond,
   vypocitajZostatokDovolenky,
   vypocitajZostatokNadcasov,
-} from "../dochadzkaZostatky";
-import { den, DNES, iso, MESIAC, pouziFixnyCas, ROK } from "../../core/__tests__/fixnyCas";
+} from "../utils/dochadzkaZostatky";
+import { den, DNES, iso, MESIAC, pouziFixnyCas, ROK } from "../../../core/__tests__/fixnyCas";
 
 pouziFixnyCas();
 

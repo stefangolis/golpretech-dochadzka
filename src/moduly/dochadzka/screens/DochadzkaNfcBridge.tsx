@@ -1,21 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Linking } from "react-native";
-import { ConfirmDialog } from "../../core/components/ConfirmDialog";
-import { useDochadzkaFrontaSync } from "../../hooks/useDochadzka";
-import { useMojeOpravnenia } from "../../core/opravnenia/useMojeOpravnenia";
-import { isoNaSekundy } from "../../core/utils/pragueCas";
-import { cs } from "../../core/i18n/cs";
-import { navigationRef } from "../../core/navigation/navigationRef";
+import { ConfirmDialog } from "../../../core/components/ConfirmDialog";
+import { useDochadzkaFrontaSync } from "../hooks/useDochadzka";
+import { useMojeOpravnenia } from "../../../core/opravnenia/useMojeOpravnenia";
+import { isoNaSekundy } from "../../../core/utils/pragueCas";
+import { cs } from "../i18n/cs";
+import { navigationRef } from "../../../core/navigation/navigationRef";
 import {
   nacitajLaunchTagUid,
   nastavListenerPozadia,
   nastavNfcZachytenyHandler,
   normalizeTagUid,
-} from "../../utils/nfc";
+} from "../utils/nfc";
 import {
   prehrajNfcZvukAkZapnuty,
   vibrujNfc,
-} from "../../utils/nfcSignal";
+} from "../utils/nfcSignal";
 
 /** Launch intent ostáva rovnaký po celý život aktivity — ten istý tag neotváraj dvakrát. */
 let poslednyLaunchTag: { uid: string; at: number } | null = null;

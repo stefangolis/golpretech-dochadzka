@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Speech from "expo-speech";
-import { cs } from "../core/i18n/cs";
+import { cs } from "../i18n/cs";
 import type { DochadzkaTyp } from "./dochadzkaVypocet";
 
 const HLAS_KEY = "@dochadzka/hlas/v1";

@@ -1,10 +1,10 @@
-import { env } from "../core/config/env";
-import { cs } from "../core/i18n/cs";
+import { env } from "../../../core/config/env";
+import { cs } from "../i18n/cs";
 import {
   graphFetch,
   parseGraphErrorBody,
   fetchListDisplayName,
-} from "../core/api/sharepointClient";
+} from "../../../core/api/sharepointClient";
 
 export type TimeEntryLogicalField =
   | "zamestnanecEmail"

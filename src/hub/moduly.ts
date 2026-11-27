@@ -1,8 +1,8 @@
 import type { ModulPopis } from "../core/moduly/typy";
-import { crmModul } from "../screens/crm";
-import { dochadzkaModul } from "../screens/dochadzka";
-import { odvodModul } from "../screens/odvod";
-import { vozidlaModul } from "../screens/vozidla";
+import { crmModul } from "../moduly/crm";
+import { dochadzkaModul } from "../moduly/dochadzka";
+import { odvodModul } from "../moduly/odvod";
+import { vozidlaModul } from "../moduly/vozidla";
 import { PREPINACE_MODULOV, zapnuteModuly } from "./prepinace";
 
 /** Poradie = poradie dlaždíc v Hube. */
