@@ -6,7 +6,7 @@ import {
   stavPreZapis,
   TYPY_V_PRACI,
 } from "../dochadzkaZapis";
-import { DNES, iso, pouziFixnyCas } from "./fixnyCas";
+import { DNES, iso, pouziFixnyCas } from "../../core/__tests__/fixnyCas";
 
 pouziFixnyCas();
 

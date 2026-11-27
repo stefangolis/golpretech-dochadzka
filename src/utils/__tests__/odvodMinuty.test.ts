@@ -5,7 +5,7 @@ import {
   skontrolujMinuty,
   textUpozorneniaMinut,
 } from "../odvodMinuty";
-import { den, DNES, pouziFixnyCas } from "./fixnyCas";
+import { den, DNES, pouziFixnyCas } from "../../core/__tests__/fixnyCas";
 
 pouziFixnyCas();
 

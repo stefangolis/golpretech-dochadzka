@@ -10,10 +10,10 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useNaSchvalenie } from "../../hooks/useDochadzkaZiadosti";
-import { cs } from "../../i18n/cs";
-import { colors } from "../../theme";
+import { cs } from "../../core/i18n/cs";
+import { colors } from "../../core/theme";
 import type { DochadzkaStackParamList } from "./DochadzkaNavigator";
-import { ui } from "./dochadzkaUi";
+import { ui } from "../../core/components/ui";
 import { SkupinaPopis } from "./ziadostiUi";
 
 type Props = NativeStackScreenProps<DochadzkaStackParamList, "DochadzkaNaSchvalenie">;

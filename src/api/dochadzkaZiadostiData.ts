@@ -1,23 +1,20 @@
-import { env } from "../config/env";
-import { cs } from "../i18n/cs";
+import { env } from "../core/config/env";
+import { cs } from "../core/i18n/cs";
 import {
   rozdelPreZrusenie,
   smieRozhodnut,
   type ZiadostPolozkaNova,
   type ZiadostZaznam,
 } from "../utils/dochadzkaZiadosti";
-import {
-  getDochadzkaListIds,
-  normalizeIsoUtc,
-  requireExactColumn,
-} from "./dochadzkaFields";
+import { getDochadzkaListIds, normalizeIsoUtc } from "./dochadzkaFields";
 import {
   asSharePointValue,
   fetchListColumns,
   fieldString,
+  requireExactColumn,
   resolveListColumn,
   resolveListColumnExact,
-} from "./listColumns";
+} from "../core/api/listColumns";
 import {
   createSharePointItem,
   escapeODataString,
@@ -25,7 +22,7 @@ import {
   listAllSharePointItems,
   parseGraphErrorBody,
   updateSharePointItemFields,
-} from "./sharepointClient";
+} from "../core/api/sharepointClient";
 
 export type ZiadostColumnMap = {
   title: string;

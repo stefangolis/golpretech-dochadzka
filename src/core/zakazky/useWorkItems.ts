@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchWorkCatalog } from "../api/workData";
+import { fetchWorkCatalog } from "./zakazkyData";
 import { useAuth } from "../auth/AuthContext";
 
 export function useWorkCatalog() {

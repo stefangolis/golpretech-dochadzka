@@ -26,7 +26,7 @@ import {
   type CrmPonuka,
   type FirmyFilter,
 } from "../crm";
-import { den, DNES, pouziFixnyCas } from "./fixnyCas";
+import { den, DNES, pouziFixnyCas } from "../../core/__tests__/fixnyCas";
 
 const NBSP = "\u00A0";
 

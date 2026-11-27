@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createTimeEntry, fetchMyTimeEntries, updateTimeEntry } from "../api/workData";
-import { useAuth } from "../auth/AuthContext";
-import { cs } from "../i18n/cs";
-import type { TimeEntry } from "../types/workItems";
+import { createTimeEntry, fetchMyTimeEntries, updateTimeEntry } from "../api/zaznamyData";
+import type { TimeEntry } from "../types/timeEntry";
+import { useAuth } from "../core/auth/AuthContext";
+import { cs } from "../core/i18n/cs";
 import { nahradZapis } from "../utils/odvodZapisy";
 
 export function useMyEntries() {

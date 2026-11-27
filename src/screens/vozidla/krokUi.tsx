@@ -1,6 +1,6 @@
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { colors, font, spacing } from "../../theme";
+import { colors, font, spacing } from "../../core/theme";
 
 export function VolbaDvoch<T extends string>({
   value,

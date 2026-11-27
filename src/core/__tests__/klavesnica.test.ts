@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { posunNaPole, prekrytieKlavesnicou } from "../klavesnica";
+import { posunNaPole, prekrytieKlavesnicou } from "../utils/klavesnica";
 
 describe("klávesnica vo formulári", () => {
   it("prekrytie spodku view klávesnicou", () => {

@@ -1,12 +1,12 @@
-import { asSharePointYesNo } from "./listColumns";
+import { asSharePointYesNo } from "../api/listColumns";
 import type { ParsedObjednavka } from "./objednavkaFields";
 import type { ParsedZakazka } from "./zakazkaFields";
-import type { TimeEntry, WorkItem } from "../types/workItems";
-import { jedinecneZakazky, zakazkaKluc } from "../utils/jedinecneZakazky";
+import type { WorkItem } from "./types";
+import { jedinecneZakazky, zakazkaKluc } from "./jedinecneZakazky";
 import {
   buildWorkItemMainLine,
   buildWorkItemOrderSubLine,
-} from "../utils/workItemLabel";
+} from "./workItemLabel";
 
 export type ZakazkaLookup = Record<string, ParsedZakazka>;
 
@@ -118,15 +118,4 @@ export function formatEntryZakazkaLabel(
   const zak = lookup[zakazkaLookupKey(id)];
   if (!zak) return id;
   return buildWorkItemMainLine(zak.zakazkaId, zak.zakaznik, zak.nazov);
-}
-
-export function formatTimeEntryWorkLine(
-  entry: Pick<TimeEntry, "zakazkaId" | "cisloObjednavky">,
-  lookup: ZakazkaLookup,
-): string {
-  const zakLabel = formatEntryZakazkaLabel(entry.zakazkaId, lookup);
-  if (entry.cisloObjednavky) {
-    return `${entry.cisloObjednavky} / ${zakLabel}`;
-  }
-  return zakLabel;
 }

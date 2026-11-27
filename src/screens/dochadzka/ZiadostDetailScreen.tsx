@@ -8,16 +8,16 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ConfirmDialog } from "../../components/ConfirmDialog";
-import { FormScrollView } from "../../components/FormScrollView";
+import { ConfirmDialog } from "../../core/components/ConfirmDialog";
+import { FormScrollView } from "../../core/components/FormScrollView";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { useAuth } from "../../auth/AuthContext";
+import { useAuth } from "../../core/auth/AuthContext";
 import { useNaSchvalenie, useRozhodnutZiadost } from "../../hooks/useDochadzkaZiadosti";
-import { cs } from "../../i18n/cs";
-import { colors, font, spacing } from "../../theme";
+import { cs } from "../../core/i18n/cs";
+import { colors, font, spacing } from "../../core/theme";
 import { smieRozhodnut } from "../../utils/dochadzkaZiadosti";
 import type { DochadzkaStackParamList } from "./DochadzkaNavigator";
-import { ui } from "./dochadzkaUi";
+import { ui } from "../../core/components/ui";
 import { SkupinaPopis } from "./ziadostiUi";
 
 type Props = NativeStackScreenProps<DochadzkaStackParamList, "DochadzkaZiadostDetail">;

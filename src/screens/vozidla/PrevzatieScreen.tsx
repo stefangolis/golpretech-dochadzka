@@ -15,16 +15,16 @@ import { useNavigation, useRoute } from "@react-navigation/native";
 import type { RouteProp } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { PREVZATIE_STAV } from "../../api/rezervacieFields";
-import { ConfirmDialog } from "../../components/ConfirmDialog";
-import { FormScrollView } from "../../components/FormScrollView";
+import { ConfirmDialog } from "../../core/components/ConfirmDialog";
+import { FormScrollView } from "../../core/components/FormScrollView";
 import { FotkyPicker } from "../../components/FotkyPicker";
-import { cs } from "../../i18n/cs";
+import { cs } from "../../core/i18n/cs";
 import {
   usePoslednyOdovzdanyKm,
   usePrevziatRezervaciu,
   useVozidla,
 } from "../../hooks/useVozidla";
-import { colors, spacing } from "../../theme";
+import { colors, spacing } from "../../core/theme";
 import { formatRezervaciaObdobie } from "../../utils/rezervacie";
 import { krokStyles as styles, parseKm, VolbaDvoch } from "./krokUi";
 import type { VozidlaStackParamList } from "./VozidlaNavigator";

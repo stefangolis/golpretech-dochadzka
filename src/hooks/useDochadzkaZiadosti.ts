@@ -1,11 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { AppState } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  DOCHADZKA_CACHE_TTL_MS,
-  fetchMojeUdalosti,
-  nacitajMojeOpravnenia,
-} from "../api/dochadzkaData";
+import { fetchMojeUdalosti } from "../api/dochadzkaData";
 import {
   fetchMojeZiadosti,
   fetchZiadostiNaSchvalenie,
@@ -14,12 +10,14 @@ import {
   zamietnutZiadost,
   zrusitZiadost,
 } from "../api/dochadzkaZiadostiData";
-import { useAuth } from "../auth/AuthContext";
-import { cs } from "../i18n/cs";
-import { pragueDayStartUtcMs } from "../utils/dochadzkaVypocet";
+import { useAuth } from "../core/auth/AuthContext";
+import { cs } from "../core/i18n/cs";
+import { nacitajMojeOpravnenia } from "../core/opravnenia/opravneniaData";
+import { useMojeOpravnenia } from "../core/opravnenia/useMojeOpravnenia";
+import { pragueDayStartUtcMs, pridajDni } from "../core/utils/pragueCas";
+import { usePragueToday } from "../core/hooks/usePragueToday";
 import {
   novaSkupinaId,
-  pridajDni,
   rozpisNovuZiadost,
   zoskupZiadosti,
   type NovaZiadostVstup,
@@ -28,7 +26,7 @@ import {
   vypocitajZostatokDovolenky,
   vypocitajZostatokNadcasov,
 } from "../utils/dochadzkaZostatky";
-import { useDochadzkaFronta, usePragueToday } from "./useDochadzka";
+import { useDochadzkaFronta } from "./useDochadzka";
 
 const QK = "dochadzka";
 const ZIADOSTI_KEY = [QK, "ziadosti"] as const;
@@ -36,21 +34,6 @@ const ZIADOSTI_KEY = [QK, "ziadosti"] as const;
 /** Zoznam ukazuje 60 dní dozadu; výpočet mesiaca potrebuje aj predošlý mesiac. */
 export const ZIADOSTI_ZOZNAM_DNI = 60;
 const ZIADOSTI_NACITAT_DNI = 100;
-
-export function useMojeOpravnenia() {
-  const { getValidAccessToken, user } = useAuth();
-  const email = user?.email ?? "";
-  return useQuery({
-    queryKey: [QK, "opravnenia", email],
-    enabled: !!email,
-    staleTime: DOCHADZKA_CACHE_TTL_MS,
-    networkMode: "always",
-    queryFn: async () => {
-      const token = await getValidAccessToken();
-      return nacitajMojeOpravnenia(token, email);
-    },
-  });
-}
 
 /** Moje žiadosti (všetky stavy), ktoré končia najviac ~100 dní dozadu, aj budúce. */
 export function useMojeZiadosti() {

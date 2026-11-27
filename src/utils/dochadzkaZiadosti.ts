@@ -2,13 +2,17 @@
  * Žiadosti dochádzky (DochadzkaZiadosti) — čistý modul bez React Native závislostí.
  * Jedna položka v SharePointe = jeden deň; viacdenná žiadosť drží skupinu v Title ("#id").
  */
-import { cs, pocetDni } from "../i18n/cs";
-import { formatDatumKratce, formatDenKratce, formatRozsahDni } from "../i18n/datum";
+import { cs, pocetDni } from "../core/i18n/cs";
+import { formatDatumKratce, formatDenKratce, formatRozsahDni } from "../core/i18n/datum";
 import {
+  pad2,
   pragueDateKey,
   pragueLocalToUtcMs,
   pragueMinutyDna,
-} from "./dochadzkaVypocet";
+  pridajDni,
+  utcFromKey,
+} from "../core/utils/pragueCas";
+import { DEFAULT_DENNY_FOND_HOD } from "../core/opravnenia/opravnenia";
 
 export const ZIADOST_DRUHY = [
   "SluzobnaCesta",
@@ -37,7 +41,6 @@ export const AUTO_SCHVALENE_DRUHY: ReadonlySet<ZiadostDruh> = new Set([
   "HomeOffice",
 ]);
 export const SCHVALIL_AUTO = "auto";
-export const DEFAULT_DENNY_FOND_HOD = 8;
 /** Služobná cesta, home office a spätná prítomnosť: najviac toľko dní dozadu. */
 export const SPATNY_ZAPIS_MAX_DNI = 40;
 /** Služobná cesta a home office: najviac toľko dní dopredu. */
@@ -63,25 +66,6 @@ export function jeAktivnaZiadost(stav: string): boolean {
 
 // ---------------------------------------------------------------------------
 // Kalendár (dátumy YYYY-MM-DD, bez časových pásiem)
-
-function pad2(n: number): string {
-  return String(n).padStart(2, "0");
-}
-
-function keyFromUtc(d: Date): string {
-  return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
-}
-
-function utcFromKey(key: string): Date {
-  const [y, m, d] = key.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d));
-}
-
-export function pridajDni(key: string, dni: number): string {
-  const d = utcFromKey(key);
-  d.setUTCDate(d.getUTCDate() + dni);
-  return keyFromUtc(d);
-}
 
 /** Všetky dni od–do vrátane (prázdne pole, ak od > do). */
 export function dniVRozsahu(od: string, doKey: string): string[] {

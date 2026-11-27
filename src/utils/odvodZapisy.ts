@@ -1,5 +1,5 @@
 /** Odvod hodín — zoznam mojich zápisov zoskupený podľa dňa. Čistý modul (bez React Native). */
-import { formatDenKratce } from "../i18n/datum";
+import { formatDenKratce } from "../core/i18n/datum";
 import { formatHodinyMinuty, sucetMinutDna } from "./odvodMinuty";
 
 export type ZapisPreZoznam = {

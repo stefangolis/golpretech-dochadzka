@@ -10,7 +10,7 @@ import {
   parseDochadzkaPovolena,
   vyhodnotOpravnenia,
   type OpravnenieZaznam,
-} from "../dochadzkaOpravnenia";
+} from "../opravnenia/opravnenia";
 
 function z(over: Partial<OpravnenieZaznam>): OpravnenieZaznam {
   return {

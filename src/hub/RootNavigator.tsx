@@ -1,37 +1,17 @@
 import React from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
-import {
-  NavigationContainer,
-  type NavigatorScreenParams,
-} from "@react-navigation/native";
+import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { useAuth } from "../auth/AuthContext";
-import { CrmPristupGate, type CrmStackParamList } from "../screens/crm/CrmNavigator";
-import {
-  DochadzkaPristupGate,
-  type DochadzkaStackParamList,
-} from "../screens/dochadzka/DochadzkaNavigator";
-import { DochadzkaNfcBridge } from "../screens/dochadzka/DochadzkaNfcBridge";
-import { HomeScreen } from "../screens/HomeScreen";
-import { HubScreen } from "../screens/HubScreen";
-import { LoginScreen } from "../screens/LoginScreen";
-import { VozidlaNavigator } from "../screens/vozidla/VozidlaNavigator";
-import { colors } from "../theme";
-import { navigationRef } from "./navigationRef";
-
-export type RootStackParamList = {
-  Login: undefined;
-  Hub: undefined;
-  Home: undefined;
-  Vozidla: undefined;
-  Dochadzka: NavigatorScreenParams<DochadzkaStackParamList> | undefined;
-  Crm: NavigatorScreenParams<CrmStackParamList> | undefined;
-};
+import { useAuth } from "../core/auth/AuthContext";
+import { HubScreen } from "./HubScreen";
+import { LoginScreen } from "../core/auth/LoginScreen";
+import { colors } from "../core/theme";
+import { navigationRef } from "../core/navigation/navigationRef";
+import type { RootStackParamList } from "../core/navigation/typy";
+import { MODULY } from "./moduly";
 
 const AuthStack = createNativeStackNavigator<Pick<RootStackParamList, "Login">>();
-const AppStack = createNativeStackNavigator<
-  Omit<RootStackParamList, "Login">
->();
+const AppStack = createNativeStackNavigator<RootStackParamList>();
 
 export function RootNavigator() {
   const { ready, user } = useAuth();
@@ -53,10 +33,9 @@ export function RootNavigator() {
             screenOptions={{ headerShown: false }}
           >
             <AppStack.Screen name="Hub" component={HubScreen} />
-            <AppStack.Screen name="Home" component={HomeScreen} />
-            <AppStack.Screen name="Vozidla" component={VozidlaNavigator} />
-            <AppStack.Screen name="Dochadzka" component={DochadzkaPristupGate} />
-            <AppStack.Screen name="Crm" component={CrmPristupGate} />
+            {MODULY.map((m) => (
+              <AppStack.Screen key={m.id} name={m.route} component={m.Navigator} />
+            ))}
           </AppStack.Navigator>
         ) : (
           <AuthStack.Navigator
@@ -67,7 +46,11 @@ export function RootNavigator() {
           </AuthStack.Navigator>
         )}
       </NavigationContainer>
-      {user ? <DochadzkaNfcBridge /> : null}
+      {user
+        ? MODULY.map(({ id, GlobalnyKomponent }) =>
+            GlobalnyKomponent ? <GlobalnyKomponent key={id} /> : null,
+          )
+        : null}
     </>
   );
 }

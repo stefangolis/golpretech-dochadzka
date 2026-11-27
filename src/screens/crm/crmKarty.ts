@@ -1,4 +1,4 @@
-import { cs } from "../../i18n/cs";
+import { cs } from "../../core/i18n/cs";
 
 export type CrmKartaKey = keyof typeof cs.crm.karty;
 

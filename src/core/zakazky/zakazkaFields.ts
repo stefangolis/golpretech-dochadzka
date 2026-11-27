@@ -6,7 +6,7 @@ import {
   asSharePointYesNo,
   resolveListColumn,
   type ListColumnInfo,
-} from "./listColumns";
+} from "../api/listColumns";
 
 export type ZakazkaColumnMap = {
   title: string;

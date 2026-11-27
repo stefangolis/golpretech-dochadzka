@@ -1,0 +1,6 @@
+import { cs } from "../core/i18n/cs";
+import type { StavDlazdice } from "../core/moduly/typy";
+
+export function useStavDlazdiceCrm(): StavDlazdice {
+  return { nacitava: false, riadky: [cs.hub.crmPopis] };
+}

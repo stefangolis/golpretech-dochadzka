@@ -14,7 +14,6 @@ import {
   popisVybranychDni,
   povolenyRozsah,
   pracovneDni,
-  pridajDni,
   rozdelPreZrusenie,
   rozpisNovuZiadost,
   smieRozhodnut,
@@ -26,7 +25,8 @@ import {
   type ZiadostPreKontrolu,
   type ZiadostZaznam,
 } from "../dochadzkaZiadosti";
-import { den, denMesiac, DNES, iso, pouziFixnyCas, ROK } from "./fixnyCas";
+import { den, denMesiac, DNES, iso, pouziFixnyCas, ROK } from "../../core/__tests__/fixnyCas";
+import { pridajDni } from "../../core/utils/pragueCas";
 
 pouziFixnyCas();
 

@@ -1,5 +1,5 @@
-import { env } from "../config/env";
-import { cs } from "../i18n/cs";
+import { env } from "../core/config/env";
+import { cs } from "../core/i18n/cs";
 import {
   fetchListColumns,
   fieldString,
@@ -7,8 +7,8 @@ import {
   asSharePointYesNo,
   resolveListColumn,
   type ListColumnInfo,
-} from "./listColumns";
-import { listAllSharePointItems } from "./sharepointClient";
+} from "../core/api/listColumns";
+import { listAllSharePointItems } from "../core/api/sharepointClient";
 import { verifyVozidlaListIds } from "./rezervacieData";
 
 export type VozidloColumnMap = {

@@ -3,10 +3,9 @@
  * skladanie $filter pre Graph a formátovanie súm a dátumov.
  * Zoznamy plní golpretech-money-s5-sync; appka ich len číta.
  */
-import { formatDatumPlny } from "../i18n/datum";
-import type { CrmRola } from "./dochadzkaOpravnenia";
-import { pragueDateKey } from "./dochadzkaVypocet";
-import { pridajDni } from "./dochadzkaZiadosti";
+import { formatDatumPlny } from "../core/i18n/datum";
+import type { CrmRola } from "../core/opravnenia/opravnenia";
+import { pragueDateKey, pridajDni } from "../core/utils/pragueCas";
 
 export type CrmFirma = {
   id: string;

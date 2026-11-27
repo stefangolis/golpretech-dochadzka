@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { ConfirmDialog } from "../../components/ConfirmDialog";
-import { useMojeOpravnenia } from "../../hooks/useDochadzkaZiadosti";
-import { cs } from "../../i18n/cs";
-import { navigationRef } from "../../navigation/navigationRef";
-import { colors } from "../../theme";
+import { ConfirmDialog } from "../../core/components/ConfirmDialog";
+import { useMojeOpravnenia } from "../../core/opravnenia/useMojeOpravnenia";
+import { cs } from "../../core/i18n/cs";
+import { navigationRef } from "../../core/navigation/navigationRef";
+import { colors } from "../../core/theme";
 import { DnesScreen } from "./DnesScreen";
 import { MesiacScreen } from "./MesiacScreen";
 import { NaSchvalenieScreen } from "./NaSchvalenieScreen";

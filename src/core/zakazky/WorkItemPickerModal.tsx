@@ -7,11 +7,11 @@ import {
   Text,
   TextInput,
 } from "react-native";
-import { useWorkCatalog } from "../hooks/useWorkItems";
+import { useWorkCatalog } from "./useWorkItems";
 import { cs } from "../i18n/cs";
 import { colors, font, spacing } from "../theme";
-import type { WorkItem } from "../types/workItems";
-import { BottomSheetModal } from "./BottomSheetModal";
+import type { WorkItem } from "./types";
+import { BottomSheetModal } from "../components/BottomSheetModal";
 
 type Props = {
   visible: boolean;

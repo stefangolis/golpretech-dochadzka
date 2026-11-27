@@ -11,7 +11,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import type { CompositeScreenProps } from "@react-navigation/native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { useAuth } from "../../auth/AuthContext";
+import { useAuth } from "../../core/auth/AuthContext";
 import {
   useDochadzkaDnes,
   useHlasZapnuty,
@@ -21,20 +21,21 @@ import {
   type ZobrazenaUdalost,
 } from "../../hooks/useDochadzka";
 import { useNaSchvalenie, useSchvaleneZiadosti } from "../../hooks/useDochadzkaZiadosti";
-import { cs } from "../../i18n/cs";
-import { colors } from "../../theme";
+import { cs } from "../../core/i18n/cs";
+import { colors } from "../../core/theme";
 import {
   formatMinuty,
-  pragueTimeLabel,
   typLabel,
   vypocitajDen,
   type ZiadostPreVypocet,
 } from "../../utils/dochadzkaVypocet";
 import { formatHodiny, popisTerminu, ziadostDruhLabel } from "../../utils/dochadzkaZiadosti";
-import type { RootStackParamList } from "../../navigation/RootNavigator";
+import { pragueTimeLabel } from "../../core/utils/pragueCas";
+import type { RootStackParamList } from "../../core/navigation/typy";
+import { ui } from "../../core/components/ui";
 import { otvorNfcNastavenia } from "../../utils/nfc";
 import type { DochadzkaStackParamList } from "./DochadzkaNavigator";
-import { ui, useClock, useNfcPopredieNaZapis } from "./dochadzkaUi";
+import { useClock, useNfcPopredieNaZapis } from "./dochadzkaUi";
 
 type Props = CompositeScreenProps<
   NativeStackScreenProps<DochadzkaStackParamList, "DochadzkaDnes">,

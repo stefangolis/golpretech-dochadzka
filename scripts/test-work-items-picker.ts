@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import {
   buildPickerWorkItems,
-  formatTimeEntryWorkLine,
   zakazkyLookupMap,
-} from "../src/api/workItemsPicker";
-import type { ParsedZakazka } from "../src/api/zakazkaFields";
-import type { ParsedObjednavka } from "../src/api/objednavkaFields";
+} from "../src/core/zakazky/workItemsPicker";
+import { formatTimeEntryWorkLine } from "../src/utils/zaznamZakazka";
+import type { ParsedZakazka } from "../src/core/zakazky/zakazkaFields";
+import type { ParsedObjednavka } from "../src/core/zakazky/objednavkaFields";
 
 function zak(
   partial: Pick<ParsedZakazka, "zakazkaId" | "stavAktivna"> &

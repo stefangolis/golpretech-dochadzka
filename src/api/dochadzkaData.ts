@@ -1,45 +1,33 @@
-import { cachedValue } from "../utils/persistentCache";
+import { cachedValue } from "../core/utils/persistentCache";
 import {
   nacitajFrontu,
   odstranZFronty,
   oznacChybuVoFronte,
 } from "../utils/dochadzkaFronta";
-import {
-  parseAnoNie,
-  parseCisloAleboNull,
-  parseCrmRola,
-  parseDatumKey,
-  parseDennyFond,
-  parseDochadzkaPovolena,
-  vyhodnotOpravnenia,
-  type MojeOpravnenia,
-  type OpravnenieZaznam,
-} from "../utils/dochadzkaOpravnenia";
-import { isNetworkError, withTimeout } from "../utils/network";
+import { nacitajMojeOpravnenia } from "../core/opravnenia/opravneniaData";
+import { isNetworkError, withTimeout } from "../core/utils/network";
 import { normalizeTagUid } from "../utils/nfc";
 import {
   buildUdalostCreateFields,
   getDochadzkaListIds,
   getNfcTagColumnMap,
-  getOpravnenieColumnMap,
   getUdalostColumnMap,
   parseUdalostRow,
   udalostSelectFields,
   type DochadzkaUdalost,
   type NovaUdalost,
 } from "./dochadzkaFields";
-import { asSharePointYesNo, fieldString } from "./listColumns";
+import { asSharePointYesNo, fieldString } from "../core/api/listColumns";
 import {
   createSharePointItem,
   escapeODataString,
   listAllSharePointItems,
-} from "./sharepointClient";
+} from "../core/api/sharepointClient";
 
 export const DOCHADZKA_CACHE_TTL_MS = 60 * 60_000;
 const ZAPIS_TIMEOUT_MS = 20_000;
 
 const NFC_TAGY_CACHE_KEY = "@dochadzka/nfc-tagy/v1";
-const OPRAVNENIA_CACHE_KEY = "@dochadzka/opravnenia/v4";
 
 /**
  * Moje udalosti v rozsahu [odIso, doIso): server-side filter podľa emailu a Cas.
@@ -151,68 +139,6 @@ export async function overNfcTag(
     force: true,
   });
   return fresh.value.find((t) => t.uid === uid) ?? null;
-}
-
-async function loadOpravnenia(accessToken: string): Promise<OpravnenieZaznam[]> {
-  const { opravnenia } = await getDochadzkaListIds(accessToken);
-  const cols = await getOpravnenieColumnMap(accessToken);
-  const rows = await listAllSharePointItems(accessToken, opravnenia, {
-    selectFields: [
-      cols.email,
-      cols.zapisBezNalepky,
-      cols.nadriadenyEmail,
-      cols.jeHR,
-      cols.dennyFondHod,
-      cols.dovolenkaZostatokHod,
-      cols.prescasZostatokHod,
-      cols.stavKDatumu,
-      cols.dochadzka,
-      cols.crm,
-      cols.crmRola,
-      cols.moneyMeno,
-    ].filter((c): c is string => !!c),
-  });
-  const raw = (fields: Record<string, unknown>, col: string | null) =>
-    col ? fields[col] : undefined;
-  return rows
-    .map((r) => ({
-      email: fieldString(r.fields, cols.email),
-      zapisBezNalepky: parseAnoNie(fieldString(r.fields, cols.zapisBezNalepky)),
-      nadriadenyEmail: fieldString(r.fields, cols.nadriadenyEmail),
-      jeHR: parseAnoNie(fieldString(r.fields, cols.jeHR)),
-      dennyFondHod: parseDennyFond(raw(r.fields, cols.dennyFondHod)),
-      dovolenkaZostatokHod: parseCisloAleboNull(raw(r.fields, cols.dovolenkaZostatokHod)),
-      prescasZostatokHod: parseCisloAleboNull(raw(r.fields, cols.prescasZostatokHod)),
-      stavKDatumu: parseDatumKey(raw(r.fields, cols.stavKDatumu)),
-      dochadzka: parseDochadzkaPovolena(raw(r.fields, cols.dochadzka)),
-      crm: parseAnoNie(fieldString(r.fields, cols.crm)),
-      crmRola: parseCrmRola(fieldString(r.fields, cols.crmRola)),
-      moneyMeno: fieldString(r.fields, cols.moneyMeno),
-    }))
-    .filter((z) => !!z.email);
-}
-
-/** Celý zoznam DochadzkaOpravnenia (cache 60 min, offline posledná známa hodnota). */
-export async function nacitajOpravneniaZaznamy(
-  accessToken: string,
-): Promise<OpravnenieZaznam[]> {
-  const { value } = await cachedValue(
-    OPRAVNENIA_CACHE_KEY,
-    DOCHADZKA_CACHE_TTL_MS,
-    () => loadOpravnenia(accessToken),
-  );
-  return value;
-}
-
-/**
- * Moje oprávnenia z DochadzkaOpravnenia.
- * Prázdne ZapisBezNalepky / JeHR / CRM = Nie, prázdna Dochadzka = Áno, prázdny DennyFondHod = 8.
- */
-export async function nacitajMojeOpravnenia(
-  accessToken: string,
-  employeeEmail: string,
-): Promise<MojeOpravnenia> {
-  return vyhodnotOpravnenia(await nacitajOpravneniaZaznamy(accessToken), employeeEmail);
 }
 
 export async function maZapisBezNalepky(

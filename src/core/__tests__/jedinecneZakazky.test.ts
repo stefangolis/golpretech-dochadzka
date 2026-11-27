@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jedinecneZakazky, porovnajObjednavky, zakazkaKluc } from "../jedinecneZakazky";
+import { jedinecneZakazky, porovnajObjednavky, zakazkaKluc } from "../zakazky/jedinecneZakazky";
 import { den, iso, pouziFixnyCas } from "./fixnyCas";
 
 pouziFixnyCas();

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { UdalostPreVypocet, ZiadostPreVypocet } from "../dochadzkaVypocet";
-import { pridajDni } from "../dochadzkaZiadosti";
+import { pridajDni } from "../../core/utils/pragueCas";
 import {
   formatDni,
   formatHodinySoZnamienkom,
@@ -8,7 +8,7 @@ import {
   vypocitajZostatokDovolenky,
   vypocitajZostatokNadcasov,
 } from "../dochadzkaZostatky";
-import { den, DNES, iso, MESIAC, pouziFixnyCas, ROK } from "./fixnyCas";
+import { den, DNES, iso, MESIAC, pouziFixnyCas, ROK } from "../../core/__tests__/fixnyCas";
 
 pouziFixnyCas();
 

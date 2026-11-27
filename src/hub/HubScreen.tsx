@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -10,67 +10,50 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { useAuth } from "../auth/AuthContext";
-import { cs } from "../i18n/cs";
-import { useDochadzkaDnes } from "../hooks/useDochadzka";
-import { useMojeOpravnenia, useNaSchvalenie } from "../hooks/useDochadzkaZiadosti";
-import { useMyEntries } from "../hooks/useMyEntries";
-import { useMojeRezervacie, useVozidla } from "../hooks/useVozidla";
-import type { RootStackParamList } from "../navigation/RootNavigator";
-import { colors, font, spacing } from "../theme";
-import { todayDateOnly } from "../utils/dates";
-import { pragueTimeLabel, vypocitajDen } from "../utils/dochadzkaVypocet";
-import { hubVozidlaStatusText } from "../utils/rezervacie";
+import { useAuth } from "../core/auth/AuthContext";
+import { cs } from "../core/i18n/cs";
+import type { ModulPopis, StavDlazdice } from "../core/moduly/typy";
+import type { RootStackParamList } from "../core/navigation/typy";
+import { useMojeOpravnenia } from "../core/opravnenia/useMojeOpravnenia";
+import { colors, font, spacing } from "../core/theme";
+import { MODULY } from "./moduly";
 
 const T = cs.hub;
 
-export function HubScreen() {
+const BEZ_STAVU: StavDlazdice = { nacitava: false, riadky: [] };
+
+function useBezStavu(): StavDlazdice {
+  return BEZ_STAVU;
+}
+
+function Dlazdica({ modul }: { modul: ModulPopis }) {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const stav = (modul.useStavDlazdice ?? useBezStavu)();
+
+  return (
+    <Pressable
+      style={styles.tile}
+      onPress={() => navigation.navigate(modul.route)}
+    >
+      <Text style={styles.tileTitle}>{modul.nazov}</Text>
+      {stav.nacitava ? (
+        <ActivityIndicator color={colors.primary} />
+      ) : (
+        stav.riadky.map((riadok, i) => (
+          <Text key={i} style={styles.tileStatus}>
+            {riadok}
+          </Text>
+        ))
+      )}
+    </Pressable>
+  );
+}
+
+export function HubScreen() {
   const { user, signOut } = useAuth();
-  const myEntriesQuery = useMyEntries();
-  const mojeRezervacieQuery = useMojeRezervacie();
-  const vozidlaQuery = useVozidla();
-  const dochadzka = useDochadzkaDnes();
   const opravnenia = useMojeOpravnenia();
-  const naSchvalenie = useNaSchvalenie();
-  const maPristupKDochadzce = opravnenia.data?.maDochadzku === true;
-  const maPristupKCrm = opravnenia.data?.crm === true;
-
-  const today = todayDateOnly();
-
-  const dochadzkaStatus = useMemo(() => {
-    if (dochadzka.server.isLoading) return cs.spolecne.nacitam;
-    const den = vypocitajDen(dochadzka.udalosti, dochadzka.dnes);
-    const stav =
-      den.stav === "v_praci" && den.vPraciOd
-        ? cs.dochazka.dnes.vPraciOd(pragueTimeLabel(den.vPraciOd))
-        : cs.dochazka.dnes.mimoPraci;
-    return dochadzka.vofronte ? T.veFronte(stav, dochadzka.vofronte) : stav;
-  }, [dochadzka.dnes, dochadzka.server.isLoading, dochadzka.udalosti, dochadzka.vofronte]);
-
-  const odvodStatus = useMemo(() => {
-    const entries = myEntriesQuery.data ?? [];
-    const todayMin = entries
-      .filter((e) => e.datum === today)
-      .reduce((sum, e) => sum + (e.minuty || 0), 0);
-    if (todayMin <= 0) return T.dnesBezZaznamu;
-    return T.dnesZapsano(todayMin);
-  }, [myEntriesQuery.data, today]);
-
-  const vozidlaStatus = useMemo(() => {
-    if (mojeRezervacieQuery.isLoading || vozidlaQuery.isLoading) {
-      return cs.spolecne.nacitam;
-    }
-    const bySpz = new Map(
-      (vozidlaQuery.data ?? []).map((v) => [v.spz.trim().toLowerCase(), v.nazov]),
-    );
-    return hubVozidlaStatusText(
-      mojeRezervacieQuery.data ?? [],
-      today,
-      (spz) => bySpz.get(spz.trim().toLowerCase()) ?? spz,
-    );
-  }, [mojeRezervacieQuery.data, mojeRezervacieQuery.isLoading, today, vozidlaQuery.data, vozidlaQuery.isLoading]);
+  const viditelne = MODULY.filter((m) => m.jeViditelny(opravnenia.data));
 
   return (
     <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>
@@ -92,48 +75,9 @@ export function HubScreen() {
 
         <Text style={styles.heading}>{T.coChceteDelat}</Text>
 
-        <Pressable
-          style={styles.tile}
-          onPress={() => navigation.navigate("Home")}
-        >
-          <Text style={styles.tileTitle}>{cs.moduly.odvod}</Text>
-          {myEntriesQuery.isLoading ? (
-            <ActivityIndicator color={colors.primary} />
-          ) : (
-            <Text style={styles.tileStatus}>{odvodStatus}</Text>
-          )}
-        </Pressable>
-
-        <Pressable
-          style={styles.tile}
-          onPress={() => navigation.navigate("Vozidla")}
-        >
-          <Text style={styles.tileTitle}>{cs.moduly.vozidla}</Text>
-          <Text style={styles.tileStatus}>{vozidlaStatus}</Text>
-        </Pressable>
-
-        {maPristupKDochadzce ? (
-          <Pressable
-            style={styles.tile}
-            onPress={() => navigation.navigate("Dochadzka")}
-          >
-            <Text style={styles.tileTitle}>{cs.moduly.dochazka}</Text>
-            <Text style={styles.tileStatus}>{dochadzkaStatus}</Text>
-            {naSchvalenie.pocet > 0 ? (
-              <Text style={styles.tileStatus}>{cs.dochazka.dnes.keSchvaleni(naSchvalenie.pocet)}</Text>
-            ) : null}
-          </Pressable>
-        ) : null}
-
-        {maPristupKCrm ? (
-          <Pressable
-            style={styles.tile}
-            onPress={() => navigation.navigate("Crm")}
-          >
-            <Text style={styles.tileTitle}>{cs.moduly.crm}</Text>
-            <Text style={styles.tileStatus}>{T.crmPopis}</Text>
-          </Pressable>
-        ) : null}
+        {viditelne.map((modul) => (
+          <Dlazdica key={modul.id} modul={modul} />
+        ))}
       </ScrollView>
     </SafeAreaView>
   );

@@ -15,8 +15,9 @@ import type {
   DochadzkaZdroj,
   NovaUdalost,
 } from "../api/dochadzkaFields";
-import { useAuth } from "../auth/AuthContext";
-import { cs } from "../i18n/cs";
+import { useAuth } from "../core/auth/AuthContext";
+import { usePragueToday } from "../core/hooks/usePragueToday";
+import { cs } from "../core/i18n/cs";
 import {
   nacitajFrontu,
   nacitajPoslednyZapis,
@@ -26,19 +27,19 @@ import {
   type FrontaPolozka,
   type PoslednyZapis,
 } from "../utils/dochadzkaFronta";
-import {
-  pragueDateKey,
-  pragueDayRangeUtc,
-  pragueMonthRangeUtc,
-  type DochadzkaTyp,
-} from "../utils/dochadzkaVypocet";
+import { type DochadzkaTyp } from "../utils/dochadzkaVypocet";
 import { nacitajHlasZapnuty, povedzPotvrdenie, ulozHlasZapnuty } from "../utils/hlas";
-import { isNetworkError, isOffline } from "../utils/network";
+import { isNetworkError, isOffline } from "../core/utils/network";
 import {
   nastavListenerStavuNfc,
   zistiNfcStav,
   type NfcStav,
 } from "../utils/nfc";
+import {
+  pragueDateKey,
+  pragueDayRangeUtc,
+  pragueMonthRangeUtc,
+} from "../core/utils/pragueCas";
 
 const QK = "dochadzka";
 
@@ -81,16 +82,6 @@ function zlucUdalosti(
     }
   }
   return [...out.values()].sort((a, b) => Date.parse(a.cas) - Date.parse(b.cas));
-}
-
-/** Aktuálny pražský dátum; prepne sa aj cez polnoc pri otvorenej appke. */
-export function usePragueToday(): string {
-  const [dnes, setDnes] = useState(() => pragueDateKey(Date.now()));
-  useEffect(() => {
-    const t = setInterval(() => setDnes(pragueDateKey(Date.now())), 60_000);
-    return () => clearInterval(t);
-  }, []);
-  return dnes;
 }
 
 export function useDochadzkaFronta() {

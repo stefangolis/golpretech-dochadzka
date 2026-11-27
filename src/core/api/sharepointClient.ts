@@ -171,3 +171,29 @@ export async function updateSharePointItemFields(
     throw new Error(formatSharePointHttpError(res.status, listId, body));
   }
 }
+
+export async function fetchSiteLists(
+  accessToken: string,
+): Promise<Array<{ id: string; displayName: string; name: string }>> {
+  let url = `https://graph.microsoft.com/v1.0/sites/${env.sharePointSiteId}/lists?$select=id,displayName,name`;
+  const out: Array<{ id: string; displayName: string; name: string }> = [];
+  while (url) {
+    const res = await graphFetch(accessToken, url);
+    if (!res.ok) {
+      const body = await res.text();
+      throw new Error(
+        `SharePoint lists HTTP ${res.status}: ${parseGraphErrorBody(body)}`,
+      );
+    }
+    const page = (await res.json()) as {
+      value?: Array<{ id?: string; displayName?: string; name?: string }>;
+      "@odata.nextLink"?: string;
+    };
+    for (const l of page.value ?? []) {
+      if (!l.id) continue;
+      out.push({ id: l.id, displayName: l.displayName ?? "", name: l.name ?? "" });
+    }
+    url = page["@odata.nextLink"] ?? "";
+  }
+  return out;
+}

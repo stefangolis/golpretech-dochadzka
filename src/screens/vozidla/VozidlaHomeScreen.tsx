@@ -15,10 +15,10 @@ import { useQueryClient } from "@tanstack/react-query";
 import type { Rezervacia } from "../../api/rezervacieFields";
 import type { Vozidlo } from "../../api/vozidlaFields";
 import { fetchRezervacieVRozsahu } from "../../api/rezervacieData";
-import { ConfirmDialog } from "../../components/ConfirmDialog";
+import { ConfirmDialog } from "../../core/components/ConfirmDialog";
 import { RangeCalendarModal } from "../../components/RangeCalendarModal";
-import { cs } from "../../i18n/cs";
-import { useAuth } from "../../auth/AuthContext";
+import { cs } from "../../core/i18n/cs";
+import { useAuth } from "../../core/auth/AuthContext";
 import {
   useMojeRezervacie,
   useRezervacie,
@@ -26,15 +26,15 @@ import {
   useZmenitKoniecRezervacie,
   useZrusitRezervaciu,
 } from "../../hooks/useVozidla";
-import type { RootStackParamList } from "../../navigation/RootNavigator";
-import { colors, font, spacing } from "../../theme";
+import type { RootStackParamList } from "../../core/navigation/typy";
+import { colors, font, spacing } from "../../core/theme";
 import {
   addDaysDateOnly,
   daysAheadDateOnly,
   formatDateShort,
   inclusiveDayCount,
   todayDateOnly,
-} from "../../utils/dates";
+} from "../../core/utils/dates";
 import {
   dostupnostVozidla,
   formatRezervaciaObdobie,

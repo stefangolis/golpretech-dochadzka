@@ -1,10 +1,10 @@
-import { env } from "../config/env";
-import { cs } from "../i18n/cs";
+import { env } from "../core/config/env";
+import { cs } from "../core/i18n/cs";
 import {
   daysAgoDateOnly,
   toSharePointDateTime,
   todayDateOnly,
-} from "../utils/dates";
+} from "../core/utils/dates";
 import {
   createSharePointItem,
   escapeODataString,
@@ -13,9 +13,9 @@ import {
   listAllSharePointItems,
   parseGraphErrorBody,
   updateSharePointItemFields,
-} from "./sharepointClient";
+} from "../core/api/sharepointClient";
 import { jeAktivnaRezervacia, mozeZrusitRezervaciu } from "../utils/rezervacie";
-import { fetchListColumnChoices, type ListColumnChoiceInfo } from "./listColumns";
+import { fetchListColumnChoices, type ListColumnChoiceInfo } from "../core/api/listColumns";
 import {
   buildRezervaciaCreateFields,
   buildRezervaciaTitle,

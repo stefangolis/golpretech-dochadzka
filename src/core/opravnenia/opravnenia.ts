@@ -1,6 +1,7 @@
 /** DochadzkaOpravnenia — čisté vyhodnotenie (bez React Native závislostí). */
-import { pragueDateKey } from "./dochadzkaVypocet";
-import { DEFAULT_DENNY_FOND_HOD } from "./dochadzkaZiadosti";
+import { pragueDateKey } from "../utils/pragueCas";
+
+export const DEFAULT_DENNY_FOND_HOD = 8;
 
 export type OpravnenieZaznam = {
   email: string;

@@ -8,8 +8,8 @@ import {
   inclusiveDayCount,
   parseDateOnly,
   todayDateOnly,
-} from "./dates";
-import { cs } from "../i18n/cs";
+} from "../core/utils/dates";
+import { cs } from "../core/i18n/cs";
 
 const T = cs.vozidla.stav;
 

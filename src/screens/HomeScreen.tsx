@@ -17,21 +17,21 @@ import {
 } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { useAuth } from "../auth/AuthContext";
-import { BottomSheetModal } from "../components/BottomSheetModal";
+import { useAuth } from "../core/auth/AuthContext";
+import { BottomSheetModal } from "../core/components/BottomSheetModal";
 import { CalendarModal } from "../components/CalendarModal";
-import { ConfirmDialog } from "../components/ConfirmDialog";
-import { FormScrollView } from "../components/FormScrollView";
-import { cs } from "../i18n/cs";
+import { ConfirmDialog } from "../core/components/ConfirmDialog";
+import { FormScrollView } from "../core/components/FormScrollView";
+import { cs } from "../core/i18n/cs";
 import { MyEntriesSection } from "../components/MyEntriesSection";
 import { UkonPickerModal } from "../components/UkonPickerModal";
-import { WorkItemPickerModal } from "../components/WorkItemPickerModal";
+import { WorkItemPickerModal } from "../core/zakazky/WorkItemPickerModal";
 import { MINUTE_PRESETS } from "../constants/minutes";
 import { useCreateTimeEntry, useMyEntries } from "../hooks/useMyEntries";
 import { useUkony } from "../hooks/useUkony";
-import { useWorkCatalog } from "../hooks/useWorkItems";
-import type { RootStackParamList } from "../navigation/RootNavigator";
-import { colors, font, spacing } from "../theme";
+import { useWorkCatalog } from "../core/zakazky/useWorkItems";
+import type { RootStackParamList } from "../core/navigation/typy";
+import { colors, font, spacing } from "../core/theme";
 import type { UkonItem } from "../types/ukon";
 import {
   daysAgoDateOnly,
@@ -39,7 +39,7 @@ import {
   formatDateCs,
   myEntriesMinDateOnly,
   todayDateOnly,
-} from "../utils/dates";
+} from "../core/utils/dates";
 import { skontrolujMinuty, textUpozorneniaMinut } from "../utils/odvodMinuty";
 import { parseMinutes, validateTimeEntry } from "../utils/validation";
 

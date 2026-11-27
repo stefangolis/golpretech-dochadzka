@@ -1,15 +1,15 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { cs, pocetDni } from "../i18n/cs";
-import { DNY_TYDNE_OD_PONDELI, formatMesicRok } from "../i18n/datum";
-import { colors, font, spacing } from "../theme";
+import { cs, pocetDni } from "../core/i18n/cs";
+import { DNY_TYDNE_OD_PONDELI, formatMesicRok } from "../core/i18n/datum";
+import { colors, font, spacing } from "../core/theme";
 import {
   formatDateCs,
   inclusiveDayCount,
   parseDateOnly,
   toDateOnly,
-} from "../utils/dates";
+} from "../core/utils/dates";
 
 type Props = {
   visible: boolean;

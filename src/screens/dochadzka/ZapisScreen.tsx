@@ -12,7 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import * as Clipboard from "expo-clipboard";
 import { useIsFocused } from "@react-navigation/native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { useAuth } from "../../auth/AuthContext";
+import { useAuth } from "../../core/auth/AuthContext";
 import {
   useDochadzkaDnes,
   useOverNfcTag,
@@ -20,14 +20,9 @@ import {
   useZapisBezNalepky,
   useZapisUdalost,
 } from "../../hooks/useDochadzka";
-import { cs } from "../../i18n/cs";
-import { colors, font, spacing } from "../../theme";
-import {
-  isoNaSekundy,
-  pragueTimeLabel,
-  typLabel,
-  type DochadzkaTyp,
-} from "../../utils/dochadzkaVypocet";
+import { cs } from "../../core/i18n/cs";
+import { colors, font, spacing } from "../../core/theme";
+import { typLabel, type DochadzkaTyp } from "../../utils/dochadzkaVypocet";
 import { AUTO_POTVRDENIE_MS, relevantneTypy } from "../../utils/dochadzkaZapis";
 import { normalizeTagUid } from "../../utils/nfc";
 import { signalNfcOverenia } from "../../utils/nfcSignal";
@@ -37,7 +32,9 @@ import {
   zistiPolohuJednorazovo,
 } from "../../utils/poloha";
 import type { DochadzkaStackParamList } from "./DochadzkaNavigator";
-import { ui, useClock } from "./dochadzkaUi";
+import { useClock } from "./dochadzkaUi";
+import { isoNaSekundy, pragueTimeLabel } from "../../core/utils/pragueCas";
+import { ui } from "../../core/components/ui";
 
 type Props = NativeStackScreenProps<DochadzkaStackParamList, "DochadzkaZapis">;
 

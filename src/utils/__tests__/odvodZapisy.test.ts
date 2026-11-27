@@ -7,7 +7,7 @@ import {
   zoskupZapisyPodlaDna,
   type ZapisPreZoznam,
 } from "../odvodZapisy";
-import { den, DNES, iso, pouziFixnyCas } from "./fixnyCas";
+import { den, DNES, iso, pouziFixnyCas } from "../../core/__tests__/fixnyCas";
 
 pouziFixnyCas();
 

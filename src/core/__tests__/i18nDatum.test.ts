@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { pocetDni } from "../../i18n/cs";
+import { pocetDni } from "../i18n/cs";
 import {
   formatDenKratce,
   formatDenPlny,
   formatMesicRok,
   formatRozsahDni,
-} from "../../i18n/datum";
+} from "../i18n/datum";
 
 describe("české formátování dat (cs-CZ)", () => {
   it("dny v týdnu", () => {

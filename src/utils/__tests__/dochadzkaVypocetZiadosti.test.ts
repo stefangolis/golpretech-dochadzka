@@ -1,14 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
-  pragueLocalToUtcMs,
-  pragueMinutyDna,
   vypocitajDen,
   vypocitajMesiac,
   type UdalostPreVypocet,
   type ZiadostPreVypocet,
 } from "../dochadzkaVypocet";
 import { rozpisNovuZiadost, type RozpisKontext } from "../dochadzkaZiadosti";
-import { den, DNES, iso, MESIAC, pouziFixnyCas, ROK } from "./fixnyCas";
+import { den, DNES, iso, MESIAC, pouziFixnyCas, ROK } from "../../core/__tests__/fixnyCas";
+import { pragueLocalToUtcMs, pragueMinutyDna } from "../../core/utils/pragueCas";
 
 pouziFixnyCas();
 

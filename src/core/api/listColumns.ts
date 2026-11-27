@@ -1,3 +1,4 @@
+import { cs } from "../i18n/cs";
 import { graphFetch, parseGraphErrorBody } from "./sharepointClient";
 
 export type ListColumnInfo = {
@@ -163,6 +164,23 @@ export function resolveListColumnExact(
     if (byDisplay) return byDisplay.name;
   }
   return null;
+}
+
+export function requireExactColumn(
+  listName: string,
+  columns: ListColumnInfo[],
+  names: string[],
+  label: string,
+): string {
+  const resolved = resolveListColumnExact(columns, names);
+  if (!resolved) {
+    const available =
+      columns.map((c) => `${c.displayName} (${c.name})`).join(", ") || "—";
+    throw new Error(
+      cs.sharepoint.chybiSloupecDostupne(listName, label, available),
+    );
+  }
+  return resolved;
 }
 
 export function fieldString(

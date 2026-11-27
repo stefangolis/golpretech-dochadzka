@@ -6,9 +6,9 @@ import {
   StyleSheet,
   Text,
 } from "react-native";
-import { BottomSheetModal } from "./BottomSheetModal";
-import { cs } from "../i18n/cs";
-import { colors, font, spacing } from "../theme";
+import { BottomSheetModal } from "../core/components/BottomSheetModal";
+import { cs } from "../core/i18n/cs";
+import { colors, font, spacing } from "../core/theme";
 import type { UkonItem } from "../types/ukon";
 
 type Props = {

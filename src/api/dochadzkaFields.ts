@@ -1,24 +1,21 @@
-import { cs } from "../i18n/cs";
-import { env } from "../config/env";
-import {
-  pragueDateKey,
-  type DochadzkaTyp,
-} from "../utils/dochadzkaVypocet";
+import { cs } from "../core/i18n/cs";
+import { env } from "../core/config/env";
+import { type DochadzkaTyp } from "../utils/dochadzkaVypocet";
 import {
   fetchListColumns,
   fieldString,
   resolveListColumn,
+  requireExactColumn,
   resolveListColumnExact,
-  type ListColumnInfo,
-} from "./listColumns";
-import { graphFetch, parseGraphErrorBody } from "./sharepointClient";
+} from "../core/api/listColumns";
+import { fetchSiteLists } from "../core/api/sharepointClient";
+import { pragueDateKey } from "../core/utils/pragueCas";
 
 export type DochadzkaZdroj = "NFC" | "Mobil" | "Oprava";
 
 export type DochadzkaListIds = {
   udalosti: string;
   nfcTagy: string;
-  opravnenia: string;
   ziadosti: string;
 };
 
@@ -41,12 +38,6 @@ const LIST_SOURCES: Array<{
     fromEnv: () => env.sharePointListDochadzkaNfcTagyId,
   },
   {
-    key: "opravnenia",
-    envName: "SHAREPOINT_LIST_DOCHADZKA_OPRAVNENIA_ID",
-    displayName: "DochadzkaOpravnenia",
-    fromEnv: () => env.sharePointListDochadzkaOpravneniaId,
-  },
-  {
     key: "ziadosti",
     envName: "SHAREPOINT_LIST_DOCHADZKA_ZIADOSTI_ID",
     displayName: "DochadzkaZiadosti",
@@ -55,32 +46,6 @@ const LIST_SOURCES: Array<{
 ];
 
 let cachedListIds: DochadzkaListIds | null = null;
-
-export async function fetchSiteLists(
-  accessToken: string,
-): Promise<Array<{ id: string; displayName: string; name: string }>> {
-  let url = `https://graph.microsoft.com/v1.0/sites/${env.sharePointSiteId}/lists?$select=id,displayName,name`;
-  const out: Array<{ id: string; displayName: string; name: string }> = [];
-  while (url) {
-    const res = await graphFetch(accessToken, url);
-    if (!res.ok) {
-      const body = await res.text();
-      throw new Error(
-        `SharePoint lists HTTP ${res.status}: ${parseGraphErrorBody(body)}`,
-      );
-    }
-    const page = (await res.json()) as {
-      value?: Array<{ id?: string; displayName?: string; name?: string }>;
-      "@odata.nextLink"?: string;
-    };
-    for (const l of page.value ?? []) {
-      if (!l.id) continue;
-      out.push({ id: l.id, displayName: l.displayName ?? "", name: l.name ?? "" });
-    }
-    url = page["@odata.nextLink"] ?? "";
-  }
-  return out;
-}
 
 /**
  * ID zoznamov dochádzky z env; chýbajúce dohľadá podľa názvu zoznamu a vypíše do konzoly.
@@ -120,23 +85,6 @@ export async function getDochadzkaListIds(
 
   cachedListIds = ids as DochadzkaListIds;
   return cachedListIds;
-}
-
-export function requireExactColumn(
-  listName: string,
-  columns: ListColumnInfo[],
-  names: string[],
-  label: string,
-): string {
-  const resolved = resolveListColumnExact(columns, names);
-  if (!resolved) {
-    const available =
-      columns.map((c) => `${c.displayName} (${c.name})`).join(", ") || "—";
-    throw new Error(
-      cs.sharepoint.chybiSloupecDostupne(listName, label, available),
-    );
-  }
-  return resolved;
 }
 
 // ---------------------------------------------------------------------------
@@ -335,64 +283,4 @@ export async function getNfcTagColumnMap(
     aktivny: resolveListColumnExact(columns, ["Aktivny", "Activny", "Aktívny"]),
   };
   return cachedNfcTagCols;
-}
-
-// ---------------------------------------------------------------------------
-// DochadzkaOpravnenia
-
-export type OpravnenieColumnMap = {
-  email: string;
-  zapisBezNalepky: string;
-  nadriadenyEmail: string | null;
-  jeHR: string | null;
-  dennyFondHod: string | null;
-  dovolenkaZostatokHod: string | null;
-  prescasZostatokHod: string | null;
-  stavKDatumu: string | null;
-  dochadzka: string | null;
-  crm: string | null;
-  crmRola: string | null;
-  moneyMeno: string | null;
-};
-
-let cachedOpravnenieCols: OpravnenieColumnMap | null = null;
-
-export async function getOpravnenieColumnMap(
-  accessToken: string,
-): Promise<OpravnenieColumnMap> {
-  if (cachedOpravnenieCols) return cachedOpravnenieCols;
-  const { opravnenia } = await getDochadzkaListIds(accessToken);
-  const columns = await fetchListColumns(
-    accessToken,
-    env.sharePointSiteId,
-    opravnenia,
-  );
-  const L = "DochadzkaOpravnenia";
-  cachedOpravnenieCols = {
-    email: requireExactColumn(L, columns, ["Email", "E-mail"], "Email"),
-    zapisBezNalepky: requireExactColumn(
-      L,
-      columns,
-      ["ZapisBezNalepky", "Zápis bez nálepky"],
-      "ZapisBezNalepky",
-    ),
-    nadriadenyEmail: resolveListColumnExact(columns, [
-      "NadriadenyEmail",
-      "Nadriadený email",
-    ]),
-    jeHR: resolveListColumnExact(columns, ["JeHR", "HR"]),
-    dennyFondHod: resolveListColumnExact(columns, [
-      "DennyFondHod",
-      "Denný fond hod",
-      "DennyFond",
-    ]),
-    dovolenkaZostatokHod: resolveListColumnExact(columns, ["DovolenkaZostatokHod"]),
-    prescasZostatokHod: resolveListColumnExact(columns, ["PrescasZostatokHod"]),
-    stavKDatumu: resolveListColumnExact(columns, ["StavKDatumu"]),
-    dochadzka: resolveListColumnExact(columns, ["Dochadzka", "Docházka", "Dochádzka"]),
-    crm: resolveListColumnExact(columns, ["CRM"]),
-    crmRola: resolveListColumnExact(columns, ["CrmRola", "CRM rola"]),
-    moneyMeno: resolveListColumnExact(columns, ["MoneyMeno", "Money meno"]),
-  };
-  return cachedOpravnenieCols;
 }

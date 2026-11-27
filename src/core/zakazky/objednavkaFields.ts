@@ -7,7 +7,7 @@ import {
   resolveListColumn,
   resolveListColumnExact,
   type ListColumnInfo,
-} from "./listColumns";
+} from "../api/listColumns";
 
 export type ObjednavkaColumnMap = {
   title: string;

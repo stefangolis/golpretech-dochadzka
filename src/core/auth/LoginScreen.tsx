@@ -7,7 +7,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "./AuthContext";
 import { cs } from "../i18n/cs";
 import { colors, spacing } from "../theme";
 

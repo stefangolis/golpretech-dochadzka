@@ -1,6 +1,6 @@
 /** Odvod hodín — upozornenie na veľa minút pred uložením. Čistý modul (bez React Native). */
-import { cs } from "../i18n/cs";
-import { formatDatumPlny } from "../i18n/datum";
+import { cs } from "../core/i18n/cs";
+import { formatDatumPlny } from "../core/i18n/datum";
 
 /** Nad túto hranicu (8 h) sa pýtame na potvrdenie — pre jeden zápis aj súčet dňa. */
 export const LIMIT_MINUT = 480;

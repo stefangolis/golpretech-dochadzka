@@ -6,10 +6,10 @@ import {
   fetchFirmyStrana,
   fetchPolozkyObjednavky,
 } from "../api/crm";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../core/auth/AuthContext";
 import type { CrmFirma, CrmRozsah } from "../utils/crm";
-import { usePragueToday } from "./useDochadzka";
-import { useMojeOpravnenia } from "./useDochadzkaZiadosti";
+import { usePragueToday } from "../core/hooks/usePragueToday";
+import { useMojeOpravnenia } from "../core/opravnenia/useMojeOpravnenia";
 
 const QK = "crm";
 const CRM_STALE_MS = 5 * 60_000;

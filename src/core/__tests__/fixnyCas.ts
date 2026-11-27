@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, vi } from "vitest";
-import { pragueDateKey, pragueLocalToUtcMs } from "../dochadzkaVypocet";
-import { pridajDni } from "../dochadzkaZiadosti";
+import { pragueDateKey, pragueLocalToUtcMs, pridajDni } from "../utils/pragueCas";
 
 /** Streda 7. 10. 2026, 10:00 Praha (letný čas). Všetky dátumy v testoch sa odvodzujú od neho. */
 export const FIXNY_CAS = new Date("2026-10-07T10:00:00+02:00");

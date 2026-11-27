@@ -10,7 +10,7 @@ import {
   pridajRozsah,
   type PravidlaVyberu,
 } from "../vyberDni";
-import { den, DNES, iso, pouziFixnyCas, ROK } from "./fixnyCas";
+import { den, DNES, iso, pouziFixnyCas, ROK } from "../../core/__tests__/fixnyCas";
 
 pouziFixnyCas();
 

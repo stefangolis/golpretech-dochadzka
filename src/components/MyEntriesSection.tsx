@@ -9,24 +9,24 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { BottomSheetModal } from "./BottomSheetModal";
+import { BottomSheetModal } from "../core/components/BottomSheetModal";
 import { CalendarModal } from "./CalendarModal";
-import { ConfirmDialog } from "./ConfirmDialog";
-import { FormScrollView } from "./FormScrollView";
+import { ConfirmDialog } from "../core/components/ConfirmDialog";
+import { FormScrollView } from "../core/components/FormScrollView";
 import { UkonPickerModal } from "./UkonPickerModal";
-import { WorkItemPickerModal } from "./WorkItemPickerModal";
+import { WorkItemPickerModal } from "../core/zakazky/WorkItemPickerModal";
 import { findUkonByNazov } from "../api/ukonFields";
-import { enrichZakazkyLookupForEntries } from "../api/workData";
+import { enrichZakazkyLookupForEntries } from "../core/zakazky/zakazkyData";
 import { MINUTE_PRESETS } from "../constants/minutes";
-import { useAuth } from "../auth/AuthContext";
+import { useAuth } from "../core/auth/AuthContext";
 import { useUpdateTimeEntry } from "../hooks/useMyEntries";
 import { useUkony } from "../hooks/useUkony";
-import { useWorkCatalog } from "../hooks/useWorkItems";
-import { formatTimeEntryWorkLine, type ZakazkaLookup } from "../api/workItemsPicker";
-import { cs } from "../i18n/cs";
-import { colors, font, spacing } from "../theme";
+import { useWorkCatalog } from "../core/zakazky/useWorkItems";
+import { type ZakazkaLookup } from "../core/zakazky/workItemsPicker";
+import { cs } from "../core/i18n/cs";
+import { colors, font, spacing } from "../core/theme";
 import type { UkonItem } from "../types/ukon";
-import type { TimeEntry, WorkItem } from "../types/workItems";
+import type { WorkItem } from "../core/zakazky/types";
 import {
   daysAgoDateOnly,
   formatDateShort,
@@ -34,7 +34,7 @@ import {
   isEditableEntryDate,
   myEntriesMinDateOnly,
   todayDateOnly,
-} from "../utils/dates";
+} from "../core/utils/dates";
 import {
   LIMIT_MINUT,
   skontrolujMinuty,
@@ -43,6 +43,8 @@ import {
 import { orezDni, zoskupZapisyPodlaDna } from "../utils/odvodZapisy";
 import type { EntrySelection } from "../utils/validation";
 import { parseMinutes, validateTimeEntryEdit } from "../utils/validation";
+import { formatTimeEntryWorkLine } from "../utils/zaznamZakazka";
+import type { TimeEntry } from "../types/timeEntry";
 
 const COLLAPSED_COUNT = 3;
 

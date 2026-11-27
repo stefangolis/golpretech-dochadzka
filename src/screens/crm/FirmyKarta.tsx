@@ -10,17 +10,17 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { BottomSheetModal } from "../../components/BottomSheetModal";
+import { BottomSheetModal } from "../../core/components/BottomSheetModal";
 import { useCrmFirmy, useCrmObchodnici, useCrmPouzivatel } from "../../hooks/useCrm";
-import { cs } from "../../i18n/cs";
-import { colors, font, spacing } from "../../theme";
+import { cs } from "../../core/i18n/cs";
+import { colors, font, spacing } from "../../core/theme";
 import {
   formatCastka,
   formatDatumCrm,
   type CrmFirma,
   type CrmRozsah,
 } from "../../utils/crm";
-import { ui } from "../dochadzka/dochadzkaUi";
+import { ui } from "../../core/components/ui";
 
 const T = cs.crm.firmy;
 const HLADANIE_ONESKORENIE_MS = 350;

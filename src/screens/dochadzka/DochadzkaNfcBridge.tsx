@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Linking } from "react-native";
-import { ConfirmDialog } from "../../components/ConfirmDialog";
+import { ConfirmDialog } from "../../core/components/ConfirmDialog";
 import { useDochadzkaFrontaSync } from "../../hooks/useDochadzka";
-import { useMojeOpravnenia } from "../../hooks/useDochadzkaZiadosti";
-import { cs } from "../../i18n/cs";
-import { navigationRef } from "../../navigation/navigationRef";
-import { isoNaSekundy } from "../../utils/dochadzkaVypocet";
+import { useMojeOpravnenia } from "../../core/opravnenia/useMojeOpravnenia";
+import { isoNaSekundy } from "../../core/utils/pragueCas";
+import { cs } from "../../core/i18n/cs";
+import { navigationRef } from "../../core/navigation/navigationRef";
 import {
   nacitajLaunchTagUid,
   nastavListenerPozadia,

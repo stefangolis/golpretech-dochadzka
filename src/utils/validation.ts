@@ -1,6 +1,6 @@
 import type { UkonItem } from "../types/ukon";
-import { cs } from "../i18n/cs";
-import { isValidEntryDate, isEditableEntryDate } from "./dates";
+import { cs } from "../core/i18n/cs";
+import { isValidEntryDate, isEditableEntryDate } from "../core/utils/dates";
 
 const T = cs.odvod.validace;
 

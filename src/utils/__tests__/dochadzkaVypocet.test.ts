@@ -2,19 +2,21 @@ import { describe, expect, it } from "vitest";
 import {
   formatMinuty,
   navrhniTyp,
+  vypocitajDen,
+  vypocitajMesiac,
+  zaokruhliNadol,
+  type UdalostPreVypocet,
+} from "../dochadzkaVypocet";
+import {
   pragueDateKey,
   pragueDayRangeUtc,
   pragueMonthRangeUtc,
   pragueOffsetMinutes,
   pragueTimeLabel,
   shiftMonth,
-  vypocitajDen,
-  vypocitajMesiac,
-  zaokruhliNadol,
-  type UdalostPreVypocet,
-} from "../dochadzkaVypocet";
-import { pridajDni } from "../dochadzkaZiadosti";
-import { den, DNES, iso, MESIAC, pouziFixnyCas, ROK } from "./fixnyCas";
+  pridajDni,
+} from "../../core/utils/pragueCas";
+import { den, DNES, iso, MESIAC, pouziFixnyCas, ROK } from "../../core/__tests__/fixnyCas";
 
 pouziFixnyCas();
 
